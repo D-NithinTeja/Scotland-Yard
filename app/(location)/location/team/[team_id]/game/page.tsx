@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile } from "@/lib/auth/getProfile";
 import { AttemptRecorder } from "@/components/location/AttemptRecorder";
-import { OperatorHeader } from "@/components/location/OperatorHeader";
 import { OperatorRulesDrawer } from "@/components/location/OperatorRulesDrawer";
 import { LOCATION_NAMES } from "@/components/pavilion/LocationStatusGrid";
 import { getTeamDisplayName } from "@/lib/teams/teamName";
@@ -46,12 +45,7 @@ export default async function GameAttemptPage({
 
   if (!stationCode) {
     return (
-      <div className="min-h-dvh flex flex-col bg-background text-foreground">
-        <OperatorHeader
-          stationCode={null}
-          stationName={null}
-          operatorRole={profile.role}
-        />
+      <div className="flex-1 flex flex-col bg-background text-foreground">
         <main className="flex-1 flex items-center justify-center p-4">
           <div className="w-full max-w-md bg-card rounded-2xl shadow-xs border border-border p-6 text-center space-y-4">
             <h1 className="text-xl font-bold text-foreground">No Station Assigned</h1>
@@ -139,14 +133,7 @@ export default async function GameAttemptPage({
   const teamName = getTeamDisplayName(team);
 
   return (
-    <div className="min-h-dvh flex flex-col justify-between bg-background text-foreground">
-      {/* Compact Dark Navy Header */}
-      <OperatorHeader
-        stationCode={stationCode}
-        stationName={stationName}
-        operatorRole={profile.role}
-      />
-
+    <div className="flex-1 flex flex-col justify-between bg-background text-foreground">
       {/* Main Attempt Recorder Container */}
       <main className="flex-1 max-w-md w-full mx-auto p-4 sm:p-6 space-y-4">
         <div className="flex items-center justify-between pb-1">

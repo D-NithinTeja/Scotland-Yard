@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { logout } from "@/app/(auth)/login/actions";
 import { getProfile } from "@/lib/auth/getProfile";
 import { PassConfirmCard } from "@/components/location/PassConfirmCard";
 import { LOCATION_NAMES } from "@/components/pavilion/LocationStatusGrid";
@@ -82,15 +81,6 @@ export default async function PassConfirmPage({
               {stationCode} — {stationName}
             </span>
           </div>
-
-          <form action={logout}>
-            <button
-              type="submit"
-              className="text-xs text-gray-500 hover:text-red-600 font-semibold transition-colors cursor-pointer"
-            >
-              Sign out
-            </button>
-          </form>
         </header>
 
         {/* Pass Confirmation & Sticker Prompt Card */}

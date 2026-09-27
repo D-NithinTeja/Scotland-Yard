@@ -16,7 +16,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { OperatorHeader } from "@/components/location/OperatorHeader";
+import { AppShell } from "@/components/navigation/AppShell";
 import { OperatorRulesDrawer } from "@/components/location/OperatorRulesDrawer";
 import { LocationOperatorStation } from "@/components/location/LocationOperatorStation";
 import { LoginForm } from "@/components/auth/LoginForm";
@@ -26,20 +26,23 @@ import type { EligibilityResult } from "@/lib/eligibility/checkEligibility";
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
   redirect: vi.fn(),
+  usePathname: () => "/location",
 }));
 
 describe("Global & Login UI Specification", () => {
-  it("renders compact dark navy header with event branding and operator identity", () => {
+  it("renders compact dark navy header with event branding and operator identity in AppShell", () => {
     const html = renderToStaticMarkup(
-      <OperatorHeader
-        stationCode="B1"
-        stationName="LHC-D Area"
-        operatorRole="Location Operator"
-      />
+      <AppShell
+        userRole="location_operator"
+        userEmail="b1@scotlandyard.internal"
+        assignedStation="B1"
+      >
+        <div>Content</div>
+      </AppShell>
     );
 
     expect(html).toContain("Scotland Yard");
-    expect(html).toContain("B1");
+    expect(html).toContain("Station B1");
     expect(html).toContain("Sign out");
   });
 

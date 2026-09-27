@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "db:reset": "node scripts/reset-db.mjs",
+    "db:reset:demo": "node scripts/reset-db.mjs --with-teams"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

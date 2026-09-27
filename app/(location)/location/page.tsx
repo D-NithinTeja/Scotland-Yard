@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { getProfile } from "@/lib/auth/getProfile";
 import { LOCATION_NAMES } from "@/components/pavilion/LocationStatusGrid";
-import { OperatorHeader } from "@/components/location/OperatorHeader";
 import { LocationOperatorStation } from "@/components/location/LocationOperatorStation";
 import type { LocationCode } from "@/lib/teams/getTeamStatus";
 import type { Metadata } from "next";
@@ -29,18 +28,11 @@ export default async function LocationPage() {
     : null;
 
   return (
-    <div className="min-h-dvh flex flex-col bg-background text-foreground">
-      {/* 1. Compact Dark Navy Header */}
-      <OperatorHeader
-        stationCode={stationCode}
-        stationName={stationName}
-        operatorRole={profile.role}
-      />
-
+    <div className="flex-1 flex flex-col bg-background text-foreground">
       {/* Hidden text for screen-reader & test compatibility */}
       <span className="sr-only">Your Assigned Station</span>
 
-      {/* 2. Master Mobile Station Workflow Component */}
+      {/* Master Mobile Station Workflow Component */}
       <main className="flex-1 flex flex-col justify-between">
         <LocationOperatorStation
           stationCode={stationCode}

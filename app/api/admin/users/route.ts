@@ -150,26 +150,13 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Validation: location_operator requires non-null assigned_station
-  if (
-    role === "location_operator" &&
-    (!assigned_station || typeof assigned_station !== "string")
-  ) {
-    return NextResponse.json(
-      {
-        error: "Location Operator requires an assigned station.",
-        code: "BAD_REQUEST",
-        field: "assigned_station",
-      },
-      { status: 400 }
-    );
-  }
-
   const admin = createAdminClient();
 
   // If assigned_station is provided, verify it exists in locations table
   const stationToAssign =
-    role === "location_operator" ? assigned_station.trim() : null;
+    role === "location_operator" && typeof assigned_station === "string" && assigned_station.trim()
+      ? assigned_station.trim()
+      : null;
 
   if (stationToAssign) {
     const { data: loc } = await admin
@@ -239,3 +226,99 @@ export async function POST(request: NextRequest) {
     { status: 201 }
   );
 }
+
+/**
+ * DELETE /api/admin/users
+ * Removes a staff/volunteer account.
+ * Deletes user_profiles record and Supabase Auth account.
+ * Restricted to Super Admins.
+ */
+export async function DELETE(request: NextRequest) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return NextResponse.json(
+      { error: "Unauthorized", code: "UNAUTHORIZED" },
+      { status: 401 }
+    );
+  }
+
+  // Verify caller is super_admin
+  const { data: callerProfile } = await supabase
+    .from("user_profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (callerProfile?.role !== "super_admin") {
+    return NextResponse.json(
+      { error: "Forbidden: Super Admin access required", code: "FORBIDDEN" },
+      { status: 403 }
+    );
+  }
+
+  const { searchParams } = new URL(request.url);
+  let targetId = searchParams.get("id") || searchParams.get("user_id");
+
+  if (!targetId) {
+    try {
+      const body = await request.json();
+      targetId = body?.id || body?.user_id;
+    } catch {
+      // Body not provided or not JSON
+    }
+  }
+
+  if (!targetId || typeof targetId !== "string") {
+    return NextResponse.json(
+      { error: "Target User ID is required.", code: "BAD_REQUEST" },
+      { status: 400 }
+    );
+  }
+
+  // Prevent super admin from deleting their own active session
+  if (targetId === user.id) {
+    return NextResponse.json(
+      {
+        error: "You cannot delete your own account while logged in.",
+        code: "BAD_REQUEST",
+      },
+      { status: 400 }
+    );
+  }
+
+  const admin = createAdminClient();
+
+  // 1. Delete user_profiles row
+  const { error: profileDeleteError } = await admin
+    .from("user_profiles")
+    .delete()
+    .eq("id", targetId);
+
+  if (profileDeleteError) {
+    return NextResponse.json(
+      {
+        error: `Failed to remove user profile: ${profileDeleteError.message}`,
+        code: "PROFILE_DELETE_ERROR",
+      },
+      { status: 500 }
+    );
+  }
+
+  // 2. Delete Supabase auth user
+  const { error: authDeleteError } = await admin.auth.admin.deleteUser(targetId);
+
+  if (authDeleteError) {
+    console.error("Warning: Failed to delete auth user:", authDeleteError.message);
+  }
+
+  return NextResponse.json({
+    success: true,
+    deleted_user_id: targetId,
+    message: "User account removed successfully.",
+  });
+}
+

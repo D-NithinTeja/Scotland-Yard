@@ -47,7 +47,7 @@ export async function login(
   const role = profile?.role;
 
   if (role === "super_admin") {
-    redirect("/admin");
+    redirect("/admin/dashboard");
   } else if (role === "pavilion_operator") {
     redirect("/pavilion");
   } else if (role === "location_operator") {

@@ -33,9 +33,9 @@ export function TeamLookupForm() {
           <Label htmlFor="team_id" className="text-xs font-semibold text-foreground uppercase tracking-wide">
             Enter Team ID
           </Label>
-          <span className="text-2xs font-mono text-muted-foreground">
+          {/* <span className="text-2xs font-mono text-muted-foreground">
             W / M / D + 3 digits (e.g. W001)
-          </span>
+          </span> */}
         </div>
         <div className="flex flex-col sm:flex-row gap-3">
           <Input

@@ -7,11 +7,13 @@ import { UserList, type ProvisionedUser } from "@/components/admin/UserList";
 interface UserManagementClientProps {
   initialUsers: ProvisionedUser[];
   stations: { code: string; name: string }[];
+  currentUserId?: string;
 }
 
 export function UserManagementClient({
   initialUsers,
   stations,
+  currentUserId,
 }: UserManagementClientProps) {
   const [users, setUsers] = useState<ProvisionedUser[]>(initialUsers);
 
@@ -32,7 +34,11 @@ export function UserManagementClient({
   return (
     <div className="space-y-8">
       <CreateUserForm stations={stations} onUserCreated={refreshUsers} />
-      <UserList users={users} />
+      <UserList
+        users={users}
+        currentUserId={currentUserId}
+        onUserDeleted={refreshUsers}
+      />
     </div>
   );
 }

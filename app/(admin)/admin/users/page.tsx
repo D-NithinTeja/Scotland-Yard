@@ -15,6 +15,7 @@ export const dynamic = "force-dynamic";
 export default async function UsersAdminPage() {
   let stations: { code: string; name: string }[] = [];
   let initialUsers: ProvisionedUser[] = [];
+  let currentUserId: string | undefined = undefined;
 
   try {
     const supabase = await createClient();
@@ -24,6 +25,7 @@ export default async function UsersAdminPage() {
 
     // Only load if authenticated
     if (user) {
+      currentUserId = user.id;
       const admin = createAdminClient();
 
       const [locRes, profilesRes, usersRes] = await Promise.all([
@@ -68,7 +70,7 @@ export default async function UsersAdminPage() {
         {/* Navigation & Header */}
         <div>
           <Link
-            href="/admin"
+            href="/admin/dashboard"
             className="text-xs font-medium text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 mb-2"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -85,6 +87,7 @@ export default async function UsersAdminPage() {
         <UserManagementClient
           initialUsers={initialUsers}
           stations={stations}
+          currentUserId={currentUserId}
         />
       </div>
     </main>

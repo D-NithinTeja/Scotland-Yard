@@ -60,81 +60,61 @@ SUPABASE_SERVICE_ROLE_KEY=<your-service-role-secret-key>
 
 ---
 
-### Step 2.2: Apply Database Migrations (In Sequence)
+### Step 2.2: Apply Database Migrations & Base Data (Clean Slate)
 
-Open the **Supabase Dashboard > SQL Editor** (or run through Supabase CLI). Execute the SQL migration scripts located in `supabase/migrations/` in numerical order:
+You have two simple options to initialize or reset your database:
 
-1. `001_config_tables.sql` — Locations, route stages, remedial mappings, game config.
-2. `002_teams.sql` — Teams schema with `WHITE`, `MILK`, `DARK` routes.
-3. `003_operational_tables.sql` — Attempts, completions, remedial assignments, card replacements.
-4. `004_audit_tables.sql` — Central audit log, stage transitions, discrepancies, overrides.
-5. `005_user_profiles.sql` — User profiles, roles (`super_admin`, `pavilion_operator`, `location_operator`), RLS helper functions.
-6. `006_rls_super_admin.sql` — RLS policies for Super Admin.
-7. `007_rls_pavilion.sql` — RLS policies for Pavilion Operator.
-8. `008_rls_location_operator.sql` — RLS policies for Location Operators.
-9. `009_record_completion_rpc.sql` — `record_completion()` atomic database function.
-10. `010_card_replacement_rpc.sql` — `replace_card()` atomic database function.
-11. `011_stage_release_rpc.sql` — `release_stage()` atomic database function.
-12. `012_final_completion_rpc.sql` — `record_final_completion()` atomic database function.
-13. `013_dashboard_views.sql` — Real-time aggregation views for dashboard stats.
-14. `014_anomaly_views.sql` — Route locations view and anomaly detection queries.
-15. `015_teams_team_name.sql` — Adds `team_name` human-readable column to teams table.
-16. `016_operator_station_switching.sql` — RLS policy permitting Location Operators to dynamically switch their active assigned station.
-17. `017_final_completion_stage3_verification.sql` — Atomic Stage 3 location verification and stage 3 transition recording inside `record_final_completion()` RPC.
+#### Option A: 1-Click Master SQL Script (Recommended)
+Open the **Supabase Dashboard > SQL Editor**, paste the entire contents of [`supabase/reset_and_seed.sql`](file:///c:/Users/Nithin%20Teja/repo/Scotland-Yard/supabase/reset_and_seed.sql), and click **Run**.
 
----
+This will automatically:
+- Drop any existing tables/views/functions in clean order.
+- Recreate all 12 tables, indexes, constraints, and auto-updating triggers.
+- Configure all RLS security policies for `super_admin`, `pavilion_operator`, and `location_operator`.
+- Install atomic RPC functions (`record_location_completion`, `release_stage`, `record_final_completion`) and anomaly views.
+- Seed the 6 physical stations (`A1`–`C2`), 3 routes (`WHITE`, `MILK`, `DARK`), and 12 deterministic remedial mappings.
 
-### Step 2.3: Seed Base Game Data
+#### Option B: CLI Operational Reset
+If your schema is already created and you want to wipe all operational event data (teams, attempts, completions, audit logs, flags) and re-seed base configuration:
 
-In the **SQL Editor**, execute:
+```powershell
+# Reset all operational data & re-verify base config
+npm run db:reset
 
-- `supabase/seed.sql`
-
-This creates:
-
-- 6 physical stations: `A1`, `A2`, `B1`, `B2`, `C1`, `C2`.
-- Stage sequences for `WHITE`, `MILK`, `DARK`.
-- Stage 2 & Stage 3 deterministic `remedial_mappings`.
-
----
-
-### Step 2.4: Seed Initial Test Teams
-
-Run this script in the Supabase SQL Editor to insert test teams with human-readable Team Names across each route:
-
-```sql
-INSERT INTO teams (
-      team_id,
-      team_name,
-      route,
-      current_stage,
-      participant_1_name,
-      participant_1_roll,
-      participant_2_name,
-      participant_2_roll,
-      participant_3_name,
-      participant_3_roll
-    )
-    VALUES
-      ('W001', 'Baker Street Irregulars', 'WHITE', 1, 'Nithin Teja', '211IT001', 'John Watson', '211IT002', 'Mary Morstan', '211IT003'),
-      ('W002', 'Baskerville Hounds',       'WHITE', 1, 'Alice Smith', '211CS001', 'Bob Jones', '211CS002', 'Charlie Brown', '211CS003'),
-      ('W003', 'Scandal in Bohemia',       'WHITE', 2, 'David Clark', '211EC001', 'Eva Green', '211EC002', 'Frank Wright', '211EC003'),
-      ('M001', 'Bletchley Codebreakers',   'MILK',  1, 'Grace Hopper', '211ME001', 'Alan Turing', '211ME002', 'Ada Lovelace', '211ME003'),
-      ('D001', 'Unix Pioneers',            'DARK',  1, 'Linus Torvalds', '211EE001', 'Ken Thompson', '211EE002', 'Dennis Ritchie', '211EE003')
-    ON CONFLICT (team_id) DO NOTHING;
+# Or reset operational data AND seed 4 demo test teams
+npm run db:reset:demo
 ```
 
 ---
 
-### Step 2.5: Create Staff User Accounts & Assign Roles
+### Step 2.3: Bulk Import Teams (50 Test Teams CSV)
+
+We provide a pre-generated test dataset containing **50 teams** equally distributed across routes:
+- **`WHITE` Route (17 teams)**: `W001` .. `W017`
+- **`MILK` Route (17 teams)**: `M001` .. `M017`
+- **`DARK` Route (16 teams)**: `D001` .. `D016`
+
+Files available in repository:
+- [`sample_teams_50.csv`](file:///c:/Users/Nithin%20Teja/repo/Scotland-Yard/sample_teams_50.csv)
+- [`public/sample_teams_50.csv`](file:///c:/Users/Nithin%20Teja/repo/Scotland-Yard/public/sample_teams_50.csv)
+
+**How to Import via Admin Panel:**
+1. Log in as Super Admin (`http://localhost:3000/login`).
+2. Go to **Team Management** (`/admin/teams`).
+3. Click **Import CSV** and select [`sample_teams_50.csv`](file:///c:/Users/Nithin%20Teja/repo/Scotland-Yard/sample_teams_50.csv).
+4. Click **Upload & Import Teams**. All 50 teams will be validated and imported atomically.
+
+---
+
+### Step 2.4: Create Staff User Accounts
 
 1. Go to **Supabase Dashboard > Authentication > Users**.
-2. Click **Add User > Create User** (or Sign Up) for each role:
+2. Click **Add User > Create User** for each role:
    - `admin@scotlandyard.com` (Password: `AdminPass123!`)
    - `pavilion@scotlandyard.com` (Password: `PavilionPass123!`)
    - `operator@scotlandyard.com` (Password: `OperatorPass123!`)
 3. Note the generated UUID for each user from the Supabase Users table.
-4. Run the following SQL snippet in the SQL Editor to assign their roles and initial stations:
+4. Run the following SQL snippet in the SQL Editor to assign their roles:
 
 ```sql
 -- Replace the UUIDs below with the actual UUIDs from auth.users:
@@ -149,14 +129,15 @@ INSERT INTO user_profiles (id, role, assigned_station)
 VALUES ('<PAVILION_USER_UUID>', 'pavilion_operator', NULL)
 ON CONFLICT (id) DO UPDATE SET role = 'pavilion_operator';
 
--- 3. Location Operator (can dynamically switch to any station from the UI)
+-- 3. Location Operator (Station is optional; operators can switch anytime from the UI)
 INSERT INTO user_profiles (id, role, assigned_station)
-VALUES ('<OPERATOR_USER_UUID>', 'location_operator', 'A1')
-ON CONFLICT (id) DO UPDATE SET role = 'location_operator', assigned_station = 'A1';
+VALUES ('<OPERATOR_USER_UUID>', 'location_operator', 'B1')
+ON CONFLICT (id) DO UPDATE SET role = 'location_operator';
 ```
 
 > [!NOTE]
-> Operators are **NOT** permanently tied to a single station. Volunteers can switch stations directly from the UI to manage manpower flexibly across stations.
+> Location Operators do **not** require manual station assignment during registration. Volunteers can dynamically switch between any of the 6 game stations directly from the UI using the **Switch** button.
+
 
 ---
 

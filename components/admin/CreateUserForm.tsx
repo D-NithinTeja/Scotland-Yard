@@ -23,15 +23,11 @@ const DEFAULT_STATIONS = [
 ];
 
 export function CreateUserForm({
-  stations = DEFAULT_STATIONS,
   onUserCreated,
 }: CreateUserFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("location_operator");
-  const [assignedStation, setAssignedStation] = useState(
-    stations[0]?.code || "A1"
-  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -50,7 +46,6 @@ export function CreateUserForm({
           email,
           password,
           role,
-          assigned_station: role === "location_operator" ? assignedStation : null,
         }),
       });
 
@@ -156,30 +151,6 @@ export function CreateUserForm({
               </option>
             </select>
           </div>
-
-          {role === "location_operator" && (
-            <div className="space-y-1.5">
-              <Label htmlFor="create-station" className="text-xs font-medium">
-                Assigned Game Station
-              </Label>
-              <select
-                id="create-station"
-                value={assignedStation}
-                disabled={loading}
-                onChange={(e) => setAssignedStation(e.target.value)}
-                className="w-full h-9 px-3 rounded-md border border-input bg-transparent text-xs text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
-              >
-                {stations.map((s) => (
-                  <option key={s.code} value={s.code} className="bg-popover text-popover-foreground">
-                    {s.code} — {s.name}
-                  </option>
-                ))}
-              </select>
-              <p className="text-[11px] text-muted-foreground mt-1">
-                Location Operators are restricted to actions at their assigned station.
-              </p>
-            </div>
-          )}
 
           <div className="pt-2">
             <Button

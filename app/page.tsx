@@ -124,7 +124,7 @@ export default async function HomePage() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
                 {userProfile?.role === "super_admin" && (
                   <Link
-                    href="/admin"
+                    href="/admin/dashboard"
                     className={cn(buttonVariants({ variant: "default", size: "sm" }), "flex-1 text-xs justify-center")}
                   >
                     Go to Admin Dashboard <ArrowRight className="h-3.5 w-3.5 ml-1" aria-hidden="true" />

@@ -52,9 +52,9 @@ export function TeamIdInput({ onValidSubmit }: TeamIdInputProps = {}) {
           <Label htmlFor="team-id" className="text-xs font-semibold">
             Enter Team ID
           </Label>
-          <span className="text-2xs font-mono text-muted-foreground">
+          {/* <span className="text-2xs font-mono text-muted-foreground">
             W / M / D + 3 digits
-          </span>
+          </span> */}
         </div>
 
         <input

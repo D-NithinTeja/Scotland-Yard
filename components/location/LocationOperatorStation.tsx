@@ -157,14 +157,14 @@ export function LocationOperatorStation({
       const completePromise =
         decision === "PASS"
           ? fetch("/api/location/complete", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                team_id: teamId,
-                completion_type: isRemedialVisit ? "REMEDIAL" : "NORMAL",
-                location_code: currentStationCode,
-              }),
-            })
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              team_id: teamId,
+              completion_type: isRemedialVisit ? "REMEDIAL" : "NORMAL",
+              location_code: currentStationCode,
+            }),
+          })
           : null;
 
       let attemptData: any = null;
@@ -220,10 +220,10 @@ export function LocationOperatorStation({
           decision === "PASS"
             ? "Station challenge completed successfully."
             : isRemedialVisit
-            ? "Remedial challenge failed. Direct team back to Pavilion."
-            : eligibility.team.current_stage === 1
-            ? "Stage 1 challenge failed. Direct team back to Pavilion queue."
-            : "Challenge failed. Remedial task will be assigned.",
+              ? "Remedial challenge failed. Direct team back to Pavilion."
+              : eligibility.team.current_stage === 1
+                ? "Stage 1 challenge failed. Direct team back to Pavilion queue."
+                : "Challenge failed. Remedial task will be assigned.",
       });
     } catch (err) {
       setSubmissionError(
@@ -319,7 +319,7 @@ export function LocationOperatorStation({
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
               <MapPin className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-              <span>Location Station</span>
+              <span>Current Location</span>
             </div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mt-0.5 truncate">
               {currentStationCode} — {resolvedStationName}
@@ -587,7 +587,7 @@ export function LocationOperatorStation({
                     ) : (
                       <>
                         <span className="text-xl leading-none font-black">✓ PASS</span>
-                        <span className="text-2xs font-normal opacity-90">Challenge Passed</span>
+                        {/* <span className="text-2xs font-normal opacity-90">Challenge Passed</span> */}
                       </>
                     )}
                   </button>
@@ -613,7 +613,7 @@ export function LocationOperatorStation({
                     ) : (
                       <>
                         <span className="text-xl leading-none font-black">✗ FAIL</span>
-                        <span className="text-2xs font-normal opacity-90">Challenge Failed</span>
+                        {/* <span className="text-2xs font-normal opacity-90">Challenge Failed</span> */}
                       </>
                     )}
                   </button>

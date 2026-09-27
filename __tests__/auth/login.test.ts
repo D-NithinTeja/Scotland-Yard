@@ -86,7 +86,7 @@ describe("app/(auth)/login/actions.ts", () => {
       expect(mockRedirect).not.toHaveBeenCalled();
     });
 
-    it("redirects super_admin to /admin on successful login", async () => {
+    it("redirects super_admin to /admin/dashboard on successful login", async () => {
       mockSignInWithPassword.mockResolvedValueOnce({
         data: { user: { id: "user-super-admin-id" } },
         error: null,
@@ -109,7 +109,7 @@ describe("app/(auth)/login/actions.ts", () => {
       formData.set("password", "correctpassword");
 
       await expect(login(undefined, formData)).rejects.toThrow("NEXT_REDIRECT");
-      expect(mockRedirect).toHaveBeenCalledWith("/admin");
+      expect(mockRedirect).toHaveBeenCalledWith("/admin/dashboard");
     });
 
     it("redirects pavilion_operator to /pavilion on successful login", async () => {

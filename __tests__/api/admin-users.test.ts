@@ -150,8 +150,7 @@ describe("POST /api/admin/users (User Provisioning)", () => {
     expect(body.code).toBe("BAD_REQUEST");
   });
 
-  it("returns 400 when location_operator is created without assigned_station", async () => {
-    // Required test: location_operator without station -> 400
+  it("creates location_operator without assigned_station successfully (assigned_station=null)", async () => {
     mockGetUser.mockResolvedValueOnce({
       data: { user: { id: "admin-id" } },
       error: null,
@@ -168,19 +167,30 @@ describe("POST /api/admin/users (User Provisioning)", () => {
       }),
     });
 
+    mockCreateUser.mockResolvedValueOnce({
+      data: {
+        user: { id: "new-op-id", email: "operator@event.nitk.edu" },
+      },
+      error: null,
+    });
+
+    mockAdminFrom.mockReturnValueOnce({
+      insert: vi.fn().mockResolvedValue({ error: null }),
+    });
+
     const { POST } = await import("@/app/api/admin/users/route");
     const req = createJsonPostRequest({
       email: "operator@event.nitk.edu",
       password: "password123",
       role: "location_operator",
-      assigned_station: null,
     });
 
     const res = await POST(req);
-    expect(res.status).toBe(400);
+    expect(res.status).toBe(201);
     const body = await res.json();
-    expect(body.error).toBe("Location Operator requires an assigned station.");
-    expect(mockCreateUser).not.toHaveBeenCalled();
+    expect(body.user.email).toBe("operator@event.nitk.edu");
+    expect(body.user.role).toBe("location_operator");
+    expect(body.user.assigned_station).toBeNull();
   });
 
   it("returns 400 when assigned_station does not exist in locations table", async () => {
@@ -419,3 +429,139 @@ describe("GET /api/admin/users (List Provisioned Users)", () => {
     expect(body.users[0].assigned_station).toBe("B1");
   });
 });
+
+describe("DELETE /api/admin/users (Remove Provisioned User)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  function createDeleteRequest(userId?: string): NextRequest {
+    const url = userId
+      ? `http://localhost:3000/api/admin/users?id=${encodeURIComponent(userId)}`
+      : "http://localhost:3000/api/admin/users";
+    return new NextRequest(new URL(url), { method: "DELETE" });
+  }
+
+  it("returns 401 when caller is unauthenticated", async () => {
+    mockGetUser.mockResolvedValueOnce({
+      data: { user: null },
+      error: new Error("Not logged in"),
+    });
+
+    const { DELETE } = await import("@/app/api/admin/users/route");
+    const req = createDeleteRequest("target-user-123");
+    const res = await DELETE(req);
+    expect(res.status).toBe(401);
+  });
+
+  it("returns 403 when caller is not super_admin", async () => {
+    mockGetUser.mockResolvedValueOnce({
+      data: { user: { id: "non-admin-id" } },
+      error: null,
+    });
+
+    mockServerFrom.mockReturnValueOnce({
+      select: vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          single: vi.fn().mockResolvedValue({
+            data: { role: "location_operator" },
+            error: null,
+          }),
+        }),
+      }),
+    });
+
+    const { DELETE } = await import("@/app/api/admin/users/route");
+    const req = createDeleteRequest("target-user-123");
+    const res = await DELETE(req);
+    expect(res.status).toBe(403);
+  });
+
+  it("returns 400 when target user id is missing", async () => {
+    mockGetUser.mockResolvedValueOnce({
+      data: { user: { id: "admin-id" } },
+      error: null,
+    });
+
+    mockServerFrom.mockReturnValueOnce({
+      select: vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          single: vi.fn().mockResolvedValue({
+            data: { role: "super_admin" },
+            error: null,
+          }),
+        }),
+      }),
+    });
+
+    const { DELETE } = await import("@/app/api/admin/users/route");
+    const req = createDeleteRequest();
+    const res = await DELETE(req);
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.error).toBe("Target User ID is required.");
+  });
+
+  it("returns 400 when super admin attempts to delete own account", async () => {
+    mockGetUser.mockResolvedValueOnce({
+      data: { user: { id: "admin-id" } },
+      error: null,
+    });
+
+    mockServerFrom.mockReturnValueOnce({
+      select: vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          single: vi.fn().mockResolvedValue({
+            data: { role: "super_admin" },
+            error: null,
+          }),
+        }),
+      }),
+    });
+
+    const { DELETE } = await import("@/app/api/admin/users/route");
+    const req = createDeleteRequest("admin-id");
+    const res = await DELETE(req);
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.error).toContain("cannot delete your own account");
+  });
+
+  it("deletes user_profiles and auth user successfully", async () => {
+    mockGetUser.mockResolvedValueOnce({
+      data: { user: { id: "admin-id" } },
+      error: null,
+    });
+
+    mockServerFrom.mockReturnValueOnce({
+      select: vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          single: vi.fn().mockResolvedValue({
+            data: { role: "super_admin" },
+            error: null,
+          }),
+        }),
+      }),
+    });
+
+    // user_profiles delete
+    mockAdminFrom.mockReturnValueOnce({
+      delete: vi.fn().mockReturnValue({
+        eq: vi.fn().mockResolvedValue({ error: null }),
+      }),
+    });
+
+    // auth.admin.deleteUser
+    mockDeleteUser.mockResolvedValueOnce({ error: null });
+
+    const { DELETE } = await import("@/app/api/admin/users/route");
+    const req = createDeleteRequest("target-volunteer-id");
+    const res = await DELETE(req);
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.success).toBe(true);
+    expect(body.deleted_user_id).toBe("target-volunteer-id");
+    expect(mockDeleteUser).toHaveBeenCalledWith("target-volunteer-id");
+  });
+});
+

@@ -2,19 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MapPin, Building2, BarChart3, BookOpen } from "lucide-react";
+import { MapPin, Building2, BarChart3, BookOpen, Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface AppBottomNavProps {
   userRole?: string;
   assignedStation?: string | null;
   onOpenRules: () => void;
+  onOpenMenu?: () => void;
 }
 
 export function AppBottomNav({
   userRole = "location_operator",
   assignedStation,
   onOpenRules,
+  onOpenMenu,
 }: AppBottomNavProps) {
   const pathname = usePathname();
 
@@ -65,7 +67,7 @@ export function AppBottomNav({
       aria-label="Mobile Navigation"
       className="md:hidden sticky bottom-0 left-0 right-0 z-40 bg-[#0B132B]/95 dark:bg-[#0B132B]/95 backdrop-blur-md border-t border-[#1E293B] shadow-2xl pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="flex items-stretch justify-around h-15 max-w-lg mx-auto px-2">
+      <div className="flex items-stretch justify-around h-15 max-w-lg mx-auto px-1">
         {/* Workspace Navigation Tabs */}
         {navTabs.map((tab) => {
           const Icon = tab.icon;
@@ -74,7 +76,7 @@ export function AppBottomNav({
               key={tab.id}
               href={tab.href}
               className={cn(
-                "flex-1 flex flex-col items-center justify-center py-1.5 px-2 text-center transition-all touch-manipulation select-none relative group cursor-pointer",
+                "flex-1 flex flex-col items-center justify-center py-1.5 px-1 text-center transition-all touch-manipulation select-none relative group cursor-pointer",
                 tab.isActive
                   ? "text-blue-400 font-bold"
                   : "text-slate-400 hover:text-slate-200"
@@ -99,18 +101,37 @@ export function AppBottomNav({
                   </span>
                 )}
               </div>
-              <span className="text-3xs tracking-tight mt-1 truncate max-w-[60px]">
+              <span className="text-3xs tracking-tight mt-1 truncate max-w-[56px]">
                 {tab.label}
               </span>
             </Link>
           );
         })}
 
+        {/* All Workspaces Menu Drawer Trigger */}
+        {onOpenMenu && (
+          <button
+            type="button"
+            onClick={onOpenMenu}
+            className="flex-1 flex flex-col items-center justify-center py-1.5 px-1 text-center text-slate-400 hover:text-slate-200 transition-all touch-manipulation select-none relative group cursor-pointer"
+          >
+            <div className="flex items-center justify-center">
+              <Menu
+                className="h-5 w-5 text-slate-300 group-active:scale-90 transition-transform"
+                aria-hidden="true"
+              />
+            </div>
+            <span className="text-3xs tracking-tight mt-1 truncate max-w-[56px] font-medium text-slate-300">
+              Menu
+            </span>
+          </button>
+        )}
+
         {/* Rules Action Tab */}
         <button
           type="button"
           onClick={onOpenRules}
-          className="flex-1 flex flex-col items-center justify-center py-1.5 px-2 text-center text-slate-400 hover:text-slate-200 transition-all touch-manipulation select-none relative group cursor-pointer"
+          className="flex-1 flex flex-col items-center justify-center py-1.5 px-1 text-center text-slate-400 hover:text-slate-200 transition-all touch-manipulation select-none relative group cursor-pointer"
         >
           <div className="flex items-center justify-center">
             <BookOpen
@@ -118,7 +139,7 @@ export function AppBottomNav({
               aria-hidden="true"
             />
           </div>
-          <span className="text-3xs tracking-tight mt-1 truncate max-w-[60px] font-medium text-amber-300">
+          <span className="text-3xs tracking-tight mt-1 truncate max-w-[56px] font-medium text-amber-300">
             Rules
           </span>
         </button>
@@ -126,4 +147,3 @@ export function AppBottomNav({
     </nav>
   );
 }
-

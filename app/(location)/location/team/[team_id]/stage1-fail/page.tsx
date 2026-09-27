@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { logout } from "@/app/(auth)/login/actions";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile } from "@/lib/auth/getProfile";
 import { getTeamDisplayName } from "@/lib/teams/teamName";
@@ -9,7 +8,7 @@ import { LOCATION_NAMES } from "@/components/pavilion/LocationStatusGrid";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { AlertTriangle, ArrowLeft, LogOut } from "lucide-react";
+import { AlertTriangle, ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { LocationCode } from "@/lib/teams/getTeamStatus";
 import type { Metadata } from "next";
@@ -70,16 +69,6 @@ export default async function Stage1FailPage({
           >
             <ArrowLeft className="h-3.5 w-3.5 mr-1" aria-hidden="true" /> Back to Station Home
           </Link>
-          <form action={logout}>
-            <Button
-              type="submit"
-              variant="outline"
-              size="sm"
-              className="text-xs"
-            >
-              <LogOut className="h-3.5 w-3.5 mr-1" aria-hidden="true" /> Sign out
-            </Button>
-          </form>
         </div>
 
         <Card className="p-6 sm:p-8 text-center space-y-5 shadow-sm">
