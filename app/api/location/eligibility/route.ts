@@ -36,31 +36,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // 2. Authorize role: location_operator or super_admin
-  const { data: profile, error: profileError } = await supabase
-    .from("user_profiles")
-    .select("role, assigned_station")
-    .eq("id", user.id)
-    .single();
-
-  if (profileError || !profile) {
-    return NextResponse.json(
-      { error: "User profile not found", code: "UNAUTHORIZED" },
-      { status: 401 }
-    );
-  }
-
-  if (profile.role !== "location_operator" && profile.role !== "super_admin") {
-    return NextResponse.json(
-      {
-        error: "Forbidden: Location Operator or Super Admin access required",
-        code: "FORBIDDEN",
-      },
-      { status: 403 }
-    );
-  }
-
-  // 3. Parse and validate body
+  // 2. Parse and validate body
   let body: any;
   try {
     body = await request.json();
@@ -80,7 +56,45 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // 4. Derive station: from auth_station() / profile, or override for Super Admin
+  const requestedStation = (body?.location_code?.trim()?.toUpperCase() as LocationCode) || null;
+
+  // 3. Concurrently fetch operator profile and eligibility data in parallel
+  const profilePromise = supabase
+    .from("user_profiles")
+    .select("role, assigned_station")
+    .eq("id", user.id)
+    .single();
+
+  const eligibilityPromise =
+    requestedStation && ALL_LOCATIONS.includes(requestedStation)
+      ? fetchAndCheckEligibility(supabase, teamId, requestedStation)
+      : null;
+
+  const [profileRes, preloadedEligibility] = await Promise.all([
+    profilePromise,
+    eligibilityPromise || Promise.resolve(null),
+  ]);
+
+  const profile = profileRes.data;
+
+  if (profileRes.error || !profile) {
+    return NextResponse.json(
+      { error: "User profile not found", code: "UNAUTHORIZED" },
+      { status: 401 }
+    );
+  }
+
+  if (profile.role !== "location_operator" && profile.role !== "super_admin") {
+    return NextResponse.json(
+      {
+        error: "Forbidden: Location Operator or Super Admin access required",
+        code: "FORBIDDEN",
+      },
+      { status: 403 }
+    );
+  }
+
+  // 4. Derive authoritative station
   let stationCode: LocationCode | null = null;
 
   if (profile.role === "location_operator") {
@@ -95,9 +109,7 @@ export async function POST(request: NextRequest) {
       );
     }
   } else if (profile.role === "super_admin") {
-    const requestedStation =
-      body?.location_code?.trim()?.toUpperCase() || profile.assigned_station;
-    stationCode = (requestedStation as LocationCode) || null;
+    stationCode = requestedStation || (profile.assigned_station as LocationCode) || null;
 
     if (!stationCode) {
       return NextResponse.json(
@@ -120,19 +132,29 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // 5. Execute eligibility evaluation
-  const { result, error } = await fetchAndCheckEligibility(
-    supabase,
-    teamId,
-    stationCode
-  );
+  // 5. Use preloaded eligibility if available and matching stationCode, otherwise evaluate
+  let eligibilityResult;
+  let eligibilityError;
 
-  if (error) {
+  if (preloadedEligibility && stationCode === requestedStation) {
+    eligibilityResult = preloadedEligibility.result;
+    eligibilityError = preloadedEligibility.error;
+  } else {
+    const { result, error } = await fetchAndCheckEligibility(
+      supabase,
+      teamId,
+      stationCode
+    );
+    eligibilityResult = result;
+    eligibilityError = error;
+  }
+
+  if (eligibilityError) {
     return NextResponse.json(
-      { error, code: "DB_ERROR" },
+      { error: eligibilityError, code: "DB_ERROR" },
       { status: 500 }
     );
   }
 
-  return NextResponse.json(result, { status: 200 });
+  return NextResponse.json(eligibilityResult, { status: 200 });
 }
