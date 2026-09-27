@@ -287,36 +287,27 @@ export function LocationOperatorStation({
     <div className="w-full flex-1 flex flex-col justify-between max-w-md mx-auto px-4 py-4 sm:py-6">
       <div className="space-y-4">
         {/* =========================================================================
-            1. LOCATION HEADER & STAGE BADGE + STATION SWITCHER TRIGGER
+            1. LOCATION HEADER + STATION SWITCHER TRIGGER
            ========================================================================= */}
-        <div className="flex items-start justify-between gap-2 pb-1 border-b border-border/60">
-          <div>
+        <div className="flex items-center justify-between gap-3 pb-2 border-b border-border/60">
+          <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
               <MapPin className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
               <span>Location Station</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mt-0.5">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mt-0.5 truncate">
               {currentStationCode} — {resolvedStationName}
             </h1>
           </div>
 
-          <div className="flex flex-col items-end gap-1.5 shrink-0">
-            <Badge
-              variant="secondary"
-              className="px-2.5 py-0.5 text-xs font-mono font-bold uppercase border border-border"
-            >
-              Stage {displayStageNumber}
-            </Badge>
-
-            <button
-              type="button"
-              onClick={() => setIsSwitcherOpen(true)}
-              className="text-2xs font-semibold text-primary hover:underline inline-flex items-center gap-1 cursor-pointer"
-            >
-              <ArrowLeftRight className="h-3 w-3" aria-hidden="true" />
-              <span>Switch</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsSwitcherOpen(true)}
+            className="px-3 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary border border-primary/30 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors shrink-0"
+          >
+            <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Switch</span>
+          </button>
         </div>
 
         {/* Undo confirmation notice */}

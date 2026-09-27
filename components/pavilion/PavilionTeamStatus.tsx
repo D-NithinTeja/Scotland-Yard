@@ -92,16 +92,6 @@ export function PavilionTeamStatus({
                 </p>
               </div>
             </div>
-
-            <div className="flex items-center gap-2">
-              <Link
-                href="/pavilion"
-                className={cn(buttonVariants({ variant: "outline", size: "sm" }), "text-xs")}
-              >
-                <ArrowLeft className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
-                ← Back to Team Lookup
-              </Link>
-            </div>
           </div>
         </CardHeader>
 

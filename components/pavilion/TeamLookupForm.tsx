@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, AlertCircle, ArrowRight } from "lucide-react";
+import { Search, AlertCircle, ArrowRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,6 +11,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 export function TeamLookupForm() {
   const [teamId, setTeamId] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
   function handleSubmit(e: React.FormEvent) {
@@ -21,6 +22,7 @@ export function TeamLookupForm() {
       return;
     }
     setError(null);
+    setIsLoading(true);
     router.push(`/pavilion/team/${encodeURIComponent(trimmed)}`);
   }
 
@@ -42,6 +44,7 @@ export function TeamLookupForm() {
             type="text"
             data-testid="team-id-input"
             value={teamId}
+            disabled={isLoading}
             onChange={(e) => {
               setTeamId(e.target.value.toUpperCase());
               if (error) setError(null);
@@ -58,11 +61,21 @@ export function TeamLookupForm() {
           <Button
             type="submit"
             data-testid="team-lookup-button"
+            disabled={isLoading}
             className="h-14 px-8 font-bold text-sm tracking-wide rounded-xl shrink-0 cursor-pointer shadow-xs transition-transform active:scale-[0.99] gap-2"
           >
-            <Search className="h-4 w-4" aria-hidden="true" />
-            <span>LOOK UP</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {isLoading ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                <span>LOOKING UP…</span>
+              </>
+            ) : (
+              <>
+                <Search className="h-4 w-4" aria-hidden="true" />
+                <span>LOOK UP</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </>
+            )}
           </Button>
         </div>
         {error && (

@@ -203,8 +203,7 @@ describe("components/admin/AdminDashboardClient.tsx (Unit)", () => {
     expect(html).toContain('data-testid="last-updated-text"');
     expect(html).toContain("Last updated: 23/09/2026, 15:30:00");
     expect(html).toContain('data-testid="refresh-dashboard-btn"');
-    expect(html).toContain("Search Teams");
-    expect(html).toContain("Staff Accounts");
+    expect(html).toContain("Refresh Live Data");
   });
 });
 

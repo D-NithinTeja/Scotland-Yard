@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { RefreshCw, Users, ShieldAlert, UserCheck } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { useDashboardRealtime } from "@/lib/realtime/useDashboardRealtime";
 import { DashboardMetrics } from "@/components/admin/DashboardMetrics";
 import { FinishOrderTable } from "@/components/admin/FinishOrderTable";
 import { RecentActivityFeed } from "@/components/admin/RecentActivityFeed";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import type { DashboardStats } from "@/lib/admin/getDashboardStats";
@@ -53,29 +52,8 @@ export function AdminDashboardClient({ initialStats }: AdminDashboardClientProps
           </p>
         </div>
 
-        {/* Quick Links & Manual Refresh */}
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href="/admin/teams"
-            className={cn(buttonVariants({ variant: "outline", size: "sm" }), "text-xs")}
-          >
-            <Users className="h-3.5 w-3.5 mr-1 text-muted-foreground" aria-hidden="true" />
-            Search Teams
-          </Link>
-          <Link
-            href="/admin/anomalies"
-            className={cn(buttonVariants({ variant: "outline", size: "sm" }), "text-xs")}
-          >
-            <ShieldAlert className="h-3.5 w-3.5 mr-1 text-muted-foreground" aria-hidden="true" />
-            View Anomalies ({stats.unresolved_anomalies})
-          </Link>
-          <Link
-            href="/admin/users"
-            className={cn(buttonVariants({ variant: "outline", size: "sm" }), "text-xs")}
-          >
-            <UserCheck className="h-3.5 w-3.5 mr-1 text-muted-foreground" aria-hidden="true" />
-            Staff Accounts
-          </Link>
+        {/* Manual Refresh Action */}
+        <div className="flex items-center gap-2 shrink-0">
           <Button
             type="button"
             aria-label="Refresh dashboard metrics"
@@ -83,13 +61,13 @@ export function AdminDashboardClient({ initialStats }: AdminDashboardClientProps
             disabled={isRefreshing}
             data-testid="refresh-dashboard-btn"
             size="sm"
-            className="text-xs font-semibold"
+            className="text-xs font-semibold cursor-pointer"
           >
             <RefreshCw
-              className={cn("h-3.5 w-3.5 mr-1", isRefreshing && "animate-spin motion-reduce:animate-none")}
+              className={cn("h-3.5 w-3.5 mr-1.5", isRefreshing && "animate-spin motion-reduce:animate-none")}
               aria-hidden="true"
             />
-            <span>{isRefreshing ? "Refreshing..." : "Refresh"}</span>
+            <span>{isRefreshing ? "Refreshing..." : "Refresh Live Data"}</span>
           </Button>
         </div>
       </div>

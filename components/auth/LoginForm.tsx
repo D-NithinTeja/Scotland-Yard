@@ -67,29 +67,9 @@ export function LoginForm() {
           </div>
 
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="password" className="text-xs font-semibold">
-                Password
-              </Label>
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="text-2xs font-medium text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm px-1.5 py-1 cursor-pointer select-none"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
-                {showPassword ? (
-                  <>
-                    <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Hide</span>
-                  </>
-                ) : (
-                  <>
-                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Show</span>
-                  </>
-                )}
-              </button>
-            </div>
+            <Label htmlFor="password" className="text-xs font-semibold">
+              Password
+            </Label>
             <div className="relative">
               {/* Default credential type="password" */}
               <Input

@@ -128,21 +128,12 @@ export function StationSwitcherModal({
                   )}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-base font-bold bg-muted px-2.5 py-1 rounded-md border border-border">
+                    <span className="font-mono text-sm font-bold bg-muted px-2.5 py-1 rounded-md border border-border">
                       {code}
                     </span>
-                    <div>
-                      <p className="text-xs font-semibold leading-tight text-foreground">
-                        {name}
-                      </p>
-                      <p className="text-2xs text-muted-foreground mt-0.5">
-                        {code.startsWith("A")
-                          ? "Stage 1 (White) · Stage 3 (Milk) · Stage 2 (Dark)"
-                          : code.startsWith("B")
-                          ? "Stage 2 (White) · Stage 1 (Milk) · Stage 3 (Dark)"
-                          : "Stage 3 (White) · Stage 2 (Milk) · Stage 1 (Dark)"}
-                      </p>
-                    </div>
+                    <p className="text-sm font-semibold leading-tight text-foreground">
+                      {name}
+                    </p>
                   </div>
 
                   <div>

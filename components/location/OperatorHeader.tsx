@@ -50,18 +50,12 @@ export function OperatorHeader({
             </div>
           </div>
 
-          {/* Station Badge with Switcher Trigger & Sign Out */}
+          {/* Station Badge & Sign Out */}
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setIsSwitcherOpen(true)}
-              aria-label="Switch station"
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1C2541] hover:bg-[#253256] border border-[#3A506B]/60 text-slate-100 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-            >
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1C2541] border border-[#3A506B]/60 text-slate-100 select-none">
               <MapPin className="h-3.5 w-3.5 text-blue-400 shrink-0" aria-hidden="true" />
-              <span className="font-mono text-xs font-bold">{cleanCode || "Set Station"}</span>
-              <ChevronDown className="h-3 w-3 text-slate-400" aria-hidden="true" />
-            </button>
+              <span className="font-mono text-xs font-bold">{cleanCode || "Station"}</span>
+            </div>
 
             <form action={logout}>
               <Button

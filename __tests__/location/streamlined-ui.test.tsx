@@ -104,7 +104,7 @@ describe("Location Operator Streamlined UI Specification", () => {
   };
 
   describe("Initial State", () => {
-    it("renders ONLY Location header, Stage badge, Team ID input, Check Team button, and Rules", () => {
+    it("renders ONLY Location header, Switch button, Team ID input, Check Team button, and Rules", () => {
       const html = renderToStaticMarkup(
         <LocationOperatorStation
           stationCode="B1"
@@ -112,9 +112,9 @@ describe("Location Operator Streamlined UI Specification", () => {
         />
       );
 
-      // Location header & stage badge
+      // Location header & Switch button
       expect(html).toContain("B1 — LHC-D Area");
-      expect(html).toContain("Stage 1");
+      expect(html).toContain("Switch");
 
       // Team ID input & Check Team button
       expect(html).toContain('data-testid="team-id-input"');
