@@ -20,7 +20,10 @@ export default async function LocationPage() {
     redirect("/login");
   }
 
-  const stationCode = (profile.assigned_station as LocationCode) || null;
+  const cleanStation = profile.assigned_station
+    ? (profile.assigned_station.trim().toUpperCase() as LocationCode)
+    : null;
+  const stationCode = cleanStation;
   const stationName = stationCode
     ? LOCATION_NAMES[stationCode] || stationCode
     : null;

@@ -60,58 +60,58 @@ export function AppSidebar({
   const navItems = [
     ...(isLocation
       ? [
-          {
-            label: "Station Terminal",
-            href: "/location",
-            icon: MapPin,
-            badge: assignedStation || undefined,
-            description: "Check-in & assessment",
-          },
-        ]
+        {
+          label: "Current Station",
+          href: "/location",
+          icon: MapPin,
+          badge: assignedStation || undefined,
+          description: "Check-in & assessment",
+        },
+      ]
       : []),
     ...(isPavilion
       ? [
-          {
-            label: "Pavilion Central",
-            href: "/pavilion",
-            icon: Building2,
-            description: "Stage release & lookup",
-          },
-        ]
+        {
+          label: "Pavilion Central",
+          href: "/pavilion",
+          icon: Building2,
+          description: "Stage release & lookup",
+        },
+      ]
       : []),
     ...(isSuperAdmin
       ? [
-          {
-            label: "Live Dashboard",
-            href: "/admin/dashboard",
-            icon: BarChart3,
-            description: "Leaderboard & metrics",
-          },
-          {
-            label: "Teams & Rosters",
-            href: "/admin/teams",
-            icon: Users,
-            description: "Manage 120+ teams",
-          },
-          {
-            label: "Staff Provisioning",
-            href: "/admin/users",
-            icon: UserCheck,
-            description: "Operator accounts",
-          },
-          {
-            label: "State Overrides",
-            href: "/admin/overrides",
-            icon: Sliders,
-            description: "Emergency corrections",
-          },
-          {
-            label: "Anomaly Flags",
-            href: "/admin/anomalies",
-            icon: AlertTriangle,
-            description: "Rule violations",
-          },
-        ]
+        {
+          label: "Live Dashboard",
+          href: "/admin/dashboard",
+          icon: BarChart3,
+          description: "Leaderboard & metrics",
+        },
+        {
+          label: "Teams & Rosters",
+          href: "/admin/teams",
+          icon: Users,
+          description: "Manage 120+ teams",
+        },
+        {
+          label: "Staff Provisioning",
+          href: "/admin/users",
+          icon: UserCheck,
+          description: "Operator accounts",
+        },
+        {
+          label: "State Overrides",
+          href: "/admin/overrides",
+          icon: Sliders,
+          description: "Emergency corrections",
+        },
+        {
+          label: "Anomaly Flags",
+          href: "/admin/anomalies",
+          icon: AlertTriangle,
+          description: "Rule violations",
+        },
+      ]
       : []),
   ];
 

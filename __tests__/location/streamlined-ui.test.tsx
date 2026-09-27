@@ -113,7 +113,7 @@ describe("Location Operator Streamlined UI Specification", () => {
       );
 
       // Location header & Switch button
-      expect(html).toContain("B1 — LHC-D Area");
+      expect(html).toContain("B1 — LHC-D");
       expect(html).toContain("Switch");
 
       // Team ID input & Check Team button

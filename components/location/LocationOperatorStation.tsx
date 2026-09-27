@@ -67,10 +67,10 @@ export function LocationOperatorStation({
 
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Derive resolved station name (never show B1 — B1)
-  const currentStationCode = activeStation || "B1";
+  // Derive authoritative station code and full campus location name (never show C2 — C2)
+  const currentStationCode = (activeStation ? activeStation.trim().toUpperCase() : "B1") as LocationCode;
   const resolvedStationName =
-    stationName || LOCATION_NAMES[currentStationCode] || "Game Station";
+    LOCATION_NAMES[currentStationCode] || stationName || "Game Station";
 
   // Autofocus input when on initial state
   useEffect(() => {
