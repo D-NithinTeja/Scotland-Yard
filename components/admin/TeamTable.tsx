@@ -70,25 +70,25 @@ export function TeamTable({ initialTeams }: TeamTableProps) {
     switch (route) {
       case "WHITE":
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 font-mono">
             White Route
           </span>
         );
       case "MILK":
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800 font-mono">
             Milk Route
           </span>
         );
       case "DARK":
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-neutral-900 text-neutral-100 border border-neutral-800">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-900 text-slate-100 border border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:border-slate-800 font-mono">
             Dark Route
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-muted text-muted-foreground border">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-muted text-muted-foreground border font-mono">
             {route}
           </span>
         );
@@ -226,13 +226,13 @@ export function TeamTable({ initialTeams }: TeamTableProps) {
                     </td>
                     <td className="py-3.5 px-4 text-xs">
                       {team.finished_at ? (
-                        <span className="inline-flex items-center gap-1.5 text-emerald-700 font-medium">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                        <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                           Finished ({toIST(team.finished_at)})
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                          <Clock className="h-3.5 w-3.5 text-blue-600" />
+                          <Clock className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                           In Progress
                         </span>
                       )}

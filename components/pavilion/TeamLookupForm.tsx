@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, AlertCircle } from "lucide-react";
+import { Search, AlertCircle, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -28,11 +28,11 @@ export function TeamLookupForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <Label htmlFor="team_id" className="text-xs font-semibold">
+          <Label htmlFor="team_id" className="text-xs font-semibold text-foreground uppercase tracking-wide">
             Enter Team ID
           </Label>
           <span className="text-2xs font-mono text-muted-foreground">
-            W / M / D + 3 digits
+            W / M / D + 3 digits (e.g. W001)
           </span>
         </div>
         <div className="flex flex-col sm:flex-row gap-3">
@@ -46,9 +46,11 @@ export function TeamLookupForm() {
               setTeamId(e.target.value.toUpperCase());
               if (error) setError(null);
             }}
-            placeholder="e.g. W001, M002, D003…"
+            placeholder="e.g. W001, M012, D003…"
             spellCheck={false}
-            className="flex-1 font-mono text-base uppercase tracking-wider h-11"
+            autoCapitalize="characters"
+            autoCorrect="off"
+            className="flex-1 font-mono text-xl sm:text-2xl font-bold uppercase tracking-widest h-14 px-4 rounded-xl border-2 border-input bg-card focus-visible:ring-2 focus-visible:ring-primary shadow-2xs"
             autoFocus
             autoComplete="off"
             required
@@ -56,10 +58,11 @@ export function TeamLookupForm() {
           <Button
             type="submit"
             data-testid="team-lookup-button"
-            className="h-11 px-6 font-semibold shrink-0"
+            className="h-14 px-8 font-bold text-sm tracking-wide rounded-xl shrink-0 cursor-pointer shadow-xs transition-transform active:scale-[0.99] gap-2"
           >
-            <Search className="h-4 w-4 mr-1.5" aria-hidden="true" />
+            <Search className="h-4 w-4" aria-hidden="true" />
             <span>LOOK UP</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>
         {error && (
@@ -72,3 +75,4 @@ export function TeamLookupForm() {
     </form>
   );
 }
+

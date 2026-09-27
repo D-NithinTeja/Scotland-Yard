@@ -142,21 +142,21 @@ export function EventTimeline({ events, teamId }: EventTimelineProps) {
                   {(ev.old_state || ev.new_state) && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
                       {ev.old_state && (
-                        <div className="bg-red-50/60 border border-red-200/60 p-2 rounded-md text-red-900">
-                          <span className="font-semibold text-[11px] uppercase tracking-wider block text-red-700 mb-0.5">
+                        <div className="bg-destructive/10 border border-destructive/20 p-2 rounded-md text-destructive">
+                          <span className="font-semibold text-3xs uppercase tracking-wider block text-destructive mb-0.5">
                             Before:
                           </span>
-                          <pre className="font-mono text-[11px] overflow-x-auto whitespace-pre-wrap">
+                          <pre className="font-mono text-3xs overflow-x-auto whitespace-pre-wrap">
                             {JSON.stringify(ev.old_state, null, 1)}
                           </pre>
                         </div>
                       )}
                       {ev.new_state && (
-                        <div className="bg-emerald-50/60 border border-emerald-200/60 p-2 rounded-md text-emerald-900">
-                          <span className="font-semibold text-[11px] uppercase tracking-wider block text-emerald-700 mb-0.5">
+                        <div className="bg-emerald-500/10 border border-emerald-500/20 p-2 rounded-md text-emerald-950 dark:text-emerald-200">
+                          <span className="font-semibold text-3xs uppercase tracking-wider block text-emerald-700 dark:text-emerald-400 mb-0.5">
                             After:
                           </span>
-                          <pre className="font-mono text-[11px] overflow-x-auto whitespace-pre-wrap">
+                          <pre className="font-mono text-3xs overflow-x-auto whitespace-pre-wrap">
                             {JSON.stringify(ev.new_state, null, 1)}
                           </pre>
                         </div>

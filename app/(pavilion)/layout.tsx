@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 import { getProfile } from "@/lib/auth/getProfile";
+import { AppShell } from "@/components/navigation/AppShell";
+import type { LocationCode } from "@/lib/teams/getTeamStatus";
 
 export const dynamic = "force-dynamic";
 
@@ -23,5 +25,14 @@ export default async function PavilionLayout({
     redirect("/unauthorized");
   }
 
-  return <>{children}</>;
+  return (
+    <AppShell
+      userRole={profile.role}
+      userEmail={profile.email}
+      assignedStation={profile.assigned_station as LocationCode}
+    >
+      {children}
+    </AppShell>
+  );
 }
+

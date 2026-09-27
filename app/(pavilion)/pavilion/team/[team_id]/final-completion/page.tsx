@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { logout } from "@/app/(auth)/login/actions";
 import { createClient } from "@/lib/supabase/server";
 import { fetchTeamStatus, ROUTE_STAGE_LOCATIONS, type LocationCode } from "@/lib/teams/getTeamStatus";
 import { LocationStatusGrid, LOCATION_NAMES } from "@/components/pavilion/LocationStatusGrid";
 import { FinalCompletionCard } from "@/components/pavilion/FinalCompletionCard";
 import type { VerificationLocation } from "@/components/pavilion/CardVerificationForm";
 import { toIST } from "@/lib/utils/time";
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -40,20 +40,20 @@ export default async function FinalCompletionPage({
 
   if (notFound || !teamStatus) {
     return (
-      <main className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
-        <div className="max-w-md mx-auto bg-white rounded-2xl shadow-xs border border-gray-200 p-8 text-center">
-          <h1 className="text-xl font-black text-gray-900 mb-2">Team Not Found</h1>
-          <p className="text-sm text-gray-500 mb-6">
+      <div className="w-full max-w-md mx-auto p-4 sm:p-6 text-center">
+        <div className="bg-card rounded-2xl shadow-xs border border-border p-8">
+          <h1 className="text-xl font-black text-foreground mb-2">Team Not Found</h1>
+          <p className="text-xs text-muted-foreground mb-6">
             Team &apos;{decodedTeamId}&apos; does not exist.
           </p>
           <Link
             href="/pavilion"
-            className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs"
+            className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-xs"
           >
             Back to Team Lookup
           </Link>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -82,49 +82,39 @@ export default async function FinalCompletionPage({
   );
 
   return (
-    <main className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
-      <div className="max-w-4xl mx-auto space-y-6">
-        {/* Navigation Bar */}
-        <div className="flex items-center justify-between">
-          <Link
-            href={`/pavilion/team/${encodeURIComponent(decodedTeamId)}`}
-            className="inline-flex items-center gap-2 text-xs font-bold text-gray-600 hover:text-gray-900 bg-white px-3.5 py-2 rounded-xl border border-gray-200 shadow-2xs hover:bg-gray-50 transition-colors"
-          >
-            <span>←</span>
-            <span>Back to Team Overview</span>
-          </Link>
+    <div className="w-full max-w-4xl mx-auto px-4 py-4 sm:py-6 lg:py-8 space-y-6">
+      {/* Navigation Bar */}
+      <div className="flex items-center justify-between">
+        <Link
+          href={`/pavilion/team/${encodeURIComponent(decodedTeamId)}`}
+          className="inline-flex items-center gap-2 text-xs font-bold text-muted-foreground hover:text-foreground bg-card px-3.5 py-2 rounded-xl border border-border shadow-2xs hover:bg-muted/50 transition-colors"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Back to Team Overview</span>
+        </Link>
+      </div>
 
-          <form action={logout}>
-            <button
-              type="submit"
-              className="px-3.5 py-2 rounded-xl bg-white hover:bg-gray-100 text-gray-700 font-semibold text-xs border border-gray-200 shadow-2xs transition-colors cursor-pointer"
-            >
-              Sign out
-            </button>
-          </form>
-        </div>
-
-        {/* 6-Location Progress Grid */}
-        <div className="bg-white rounded-2xl shadow-xs border border-gray-200 p-6 space-y-3">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500">
-            Full 6-Location Progress Overview
-          </h2>
-          <LocationStatusGrid
-            locations={locations}
-            locationDetails={location_details}
-            pendingRemedials={pending_remedials}
-            route={team.route}
-          />
-        </div>
-
-        {/* Final Completion Card */}
-        <FinalCompletionCard
-          teamId={decodedTeamId}
-          stage3Locations={stage3Locations}
-          initialFinishedAt={team.finished_at}
-          initialFinishedAtIst={team.finished_at ? toIST(team.finished_at) : null}
+      {/* 6-Location Progress Grid */}
+      <div className="bg-card rounded-2xl shadow-xs border border-border p-5 space-y-3">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          Full 6-Location Progress Overview
+        </h2>
+        <LocationStatusGrid
+          locations={locations}
+          locationDetails={location_details}
+          pendingRemedials={pending_remedials}
+          route={team.route}
         />
       </div>
-    </main>
+
+      {/* Final Completion Card */}
+      <FinalCompletionCard
+        teamId={decodedTeamId}
+        stage3Locations={stage3Locations}
+        initialFinishedAt={team.finished_at}
+        initialFinishedAtIst={team.finished_at ? toIST(team.finished_at) : null}
+      />
+    </div>
   );
 }
+

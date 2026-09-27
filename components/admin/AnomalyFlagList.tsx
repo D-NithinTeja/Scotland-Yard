@@ -52,43 +52,43 @@ export function AnomalyFlagList({ initialFlags }: AnomalyFlagListProps) {
     switch (type) {
       case "COMPLETION_WITHOUT_ATTEMPT":
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-red-100 text-red-800 border border-red-200">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-red-100 text-red-800 border border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800">
             Completion Without Attempt
           </span>
         );
       case "REMEDIAL_WITHOUT_ASSIGNMENT":
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-200">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800">
             Remedial Without Assignment
           </span>
         );
       case "PREMATURE_STAGE_TRANSITION":
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-orange-100 text-orange-900 border border-orange-200">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-orange-100 text-orange-900 border border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800">
             Premature Stage Transition
           </span>
         );
       case "PREMATURE_FINAL_COMPLETION":
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-purple-100 text-purple-900 border border-purple-200">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-purple-100 text-purple-900 border border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800">
             Premature Finish Line
           </span>
         );
       case "SIMULTANEOUS_CONFLICTING_ACTIVITY":
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-rose-100 text-rose-900 border border-rose-200">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-rose-100 text-rose-900 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800">
             Simultaneous Conflicting Activity
           </span>
         );
       case "DUPLICATE_COMPLETION":
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-yellow-100 text-yellow-900 border border-yellow-200">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-yellow-100 text-yellow-900 border border-yellow-200 dark:bg-yellow-950/50 dark:text-yellow-300 dark:border-yellow-800">
             Duplicate Completion
           </span>
         );
       case "REPEATED_OVERRIDES":
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-indigo-100 text-indigo-900 border border-indigo-200">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-indigo-100 text-indigo-900 border border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800">
             Repeated Manual Overrides
           </span>
         );
@@ -290,13 +290,13 @@ export function AnomalyFlagList({ initialFlags }: AnomalyFlagListProps) {
                     </td>
                     <td className="py-3.5 px-4">
                       {flag.resolved ? (
-                        <span className="inline-flex items-center gap-1.5 text-emerald-700 font-medium text-xs">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                        <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium text-xs">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                           Resolved
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 text-red-600 font-medium text-xs">
-                          <AlertTriangle className="h-3.5 w-3.5 text-red-600" />
+                        <span className="inline-flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-medium text-xs">
+                          <AlertTriangle className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
                           Action Required
                         </span>
                       )}

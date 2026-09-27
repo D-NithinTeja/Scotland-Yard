@@ -9,13 +9,16 @@ import {
   ArrowRight,
   RotateCcw,
   Users,
-  ShieldCheck,
   MapPin,
   Clock,
-  Sparkles,
+  ArrowLeftRight,
+  Undo2,
+  Check,
 } from "lucide-react";
 import { TEAM_ID_REGEX } from "./TeamIdInput";
 import { OperatorRulesDrawer } from "./OperatorRulesDrawer";
+import { StationSwitcherModal } from "./StationSwitcherModal";
+import { LOCATION_NAMES } from "@/components/pavilion/LocationStatusGrid";
 import type { LocationCode } from "@/lib/teams/getTeamStatus";
 import type { EligibilityResult } from "@/lib/eligibility/checkEligibility";
 import { Button } from "@/components/ui/button";
@@ -36,7 +39,13 @@ export function LocationOperatorStation({
   initialTeamId = "",
   initialEligibility = null,
 }: LocationOperatorStationProps) {
-  // Master station state
+  // Station State
+  const [activeStation, setActiveStation] = useState<LocationCode | null>(
+    stationCode ? (stationCode.trim().toUpperCase() as LocationCode) : null
+  );
+  const [isSwitcherOpen, setIsSwitcherOpen] = useState(false);
+
+  // Master lookup state
   const [teamIdInput, setTeamIdInput] = useState(initialTeamId);
   const [inputError, setInputError] = useState<string | null>(null);
   const [isChecking, setIsChecking] = useState(false);
@@ -52,7 +61,16 @@ export function LocationOperatorStation({
     details?: string;
   } | null>(null);
 
+  // Undo misclick state
+  const [isUndoing, setIsUndoing] = useState(false);
+  const [undoMessage, setUndoMessage] = useState<string | null>(null);
+
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Derive resolved station name (never show B1 — B1)
+  const currentStationCode = activeStation || "B1";
+  const resolvedStationName =
+    stationName || LOCATION_NAMES[currentStationCode] || "Game Station";
 
   // Autofocus input when on initial state
   useEffect(() => {
@@ -61,10 +79,9 @@ export function LocationOperatorStation({
     }
   }, [eligibility]);
 
-  // Derive stage indicator from location code or team
   const displayStageNumber = eligibility?.team?.current_stage ?? 1;
 
-  // Handle Team ID submission / Check Team
+  // Handle Team ID lookup
   async function handleCheckTeam(e?: React.FormEvent) {
     if (e) e.preventDefault();
     if (isChecking) return;
@@ -85,12 +102,13 @@ export function LocationOperatorStation({
     setIsChecking(true);
     setSubmissionError(null);
     setRecordedState(null);
+    setUndoMessage(null);
 
     try {
       const res = await fetch("/api/location/eligibility", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ team_id: cleanId, location_code: stationCode }),
+        body: JSON.stringify({ team_id: cleanId, location_code: currentStationCode }),
       });
 
       const data = await res.json();
@@ -113,11 +131,12 @@ export function LocationOperatorStation({
 
   // Handle Recording PASS or FAIL decision
   async function handleRecordDecision(decision: "PASS" | "FAIL") {
-    if (isSubmitting || recordedState || !eligibility?.team) return;
+    if (isSubmitting || isUndoing || recordedState || !eligibility?.team) return;
 
     setIsSubmitting(true);
     setSubmittingResult(decision);
     setSubmissionError(null);
+    setUndoMessage(null);
 
     const teamId = eligibility.team.team_id;
     const isRemedialVisit = eligibility.status === "AUTHORIZED_AS_REMEDIAL";
@@ -131,7 +150,7 @@ export function LocationOperatorStation({
           team_id: teamId,
           result: decision,
           single_action_fail: decision === "FAIL",
-          location_code: stationCode,
+          location_code: currentStationCode,
         }),
       });
 
@@ -150,7 +169,7 @@ export function LocationOperatorStation({
             body: JSON.stringify({
               team_id: teamId,
               completion_type: isRemedialVisit ? "REMEDIAL" : "NORMAL",
-              location_code: stationCode,
+              location_code: currentStationCode,
             }),
           });
         } catch {
@@ -192,6 +211,48 @@ export function LocationOperatorStation({
     }
   }
 
+  // Handle Undo Misclick Action
+  async function handleUndoMisclick() {
+    if (!recordedState || !eligibility?.team || isUndoing) return;
+
+    setIsUndoing(true);
+    setSubmissionError(null);
+
+    const teamId = eligibility.team.team_id;
+    const actionToUndo = recordedState.result;
+
+    try {
+      const res = await fetch("/api/location/undo-action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          team_id: teamId,
+          action_to_undo: actionToUndo,
+          station: currentStationCode,
+          reason: "Operator misclick correction",
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to undo action.");
+      }
+
+      // Restore pre-decision state so operator can re-record
+      setRecordedState(null);
+      setUndoMessage(`Action ${actionToUndo} was undone. You can record the correct result now.`);
+    } catch (err) {
+      setSubmissionError(
+        err instanceof Error
+          ? err.message
+          : "Failed to revert action. Please check network or try again."
+      );
+    } finally {
+      setIsUndoing(false);
+    }
+  }
+
   // Reset station to initial state
   function handleResetStation() {
     setEligibility(null);
@@ -199,11 +260,12 @@ export function LocationOperatorStation({
     setInputError(null);
     setSubmissionError(null);
     setRecordedState(null);
+    setUndoMessage(null);
     setIsSubmitting(false);
     setSubmittingResult(null);
   }
 
-  // Helper for route badge styling
+  // Route badge helper
   function getRouteBadgeClass(route?: string) {
     switch (route) {
       case "WHITE":
@@ -225,26 +287,47 @@ export function LocationOperatorStation({
     <div className="w-full flex-1 flex flex-col justify-between max-w-md mx-auto px-4 py-4 sm:py-6">
       <div className="space-y-4">
         {/* =========================================================================
-            1. LOCATION HEADER & STAGE BADGE (Preserved on all states)
+            1. LOCATION HEADER & STAGE BADGE + STATION SWITCHER TRIGGER
            ========================================================================= */}
-        <div className="flex items-center justify-between gap-2 pb-1">
+        <div className="flex items-start justify-between gap-2 pb-1 border-b border-border/60">
           <div>
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
               <MapPin className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
               <span>Location Station</span>
             </div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mt-0.5">
-              {stationCode || "Station"} — {stationName || "Game Area"}
+              {currentStationCode} — {resolvedStationName}
             </h1>
           </div>
 
-          <Badge
-            variant="secondary"
-            className="px-2.5 py-1 text-xs font-mono font-bold uppercase shrink-0 border border-border"
-          >
-            Stage {displayStageNumber}
-          </Badge>
+          <div className="flex flex-col items-end gap-1.5 shrink-0">
+            <Badge
+              variant="secondary"
+              className="px-2.5 py-0.5 text-xs font-mono font-bold uppercase border border-border"
+            >
+              Stage {displayStageNumber}
+            </Badge>
+
+            <button
+              type="button"
+              onClick={() => setIsSwitcherOpen(true)}
+              className="text-2xs font-semibold text-primary hover:underline inline-flex items-center gap-1 cursor-pointer"
+            >
+              <ArrowLeftRight className="h-3 w-3" aria-hidden="true" />
+              <span>Switch</span>
+            </button>
+          </div>
         </div>
+
+        {/* Undo confirmation notice */}
+        {undoMessage && (
+          <Alert className="border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 py-2">
+            <CheckCircle2 className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <AlertDescription className="text-xs font-semibold">
+              {undoMessage}
+            </AlertDescription>
+          </Alert>
+        )}
 
         {/* =========================================================================
             2. INITIAL STATE: Team ID input & Check Team button only
@@ -470,11 +553,11 @@ export function LocationOperatorStation({
                   <button
                     type="button"
                     data-testid="pass-button"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || isUndoing}
                     onClick={() => handleRecordDecision("PASS")}
                     className={cn(
                       "h-16 px-4 rounded-xl font-extrabold text-lg tracking-wide transition-transform flex flex-col items-center justify-center gap-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500",
-                      isSubmitting
+                      isSubmitting || isUndoing
                         ? "bg-muted text-muted-foreground cursor-not-allowed border border-border"
                         : "bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white shadow-xs active:scale-[0.98]"
                     )}
@@ -496,11 +579,11 @@ export function LocationOperatorStation({
                   <button
                     type="button"
                     data-testid="fail-button"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || isUndoing}
                     onClick={() => handleRecordDecision("FAIL")}
                     className={cn(
                       "h-16 px-4 rounded-xl font-extrabold text-lg tracking-wide transition-transform flex flex-col items-center justify-center gap-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive",
-                      isSubmitting
+                      isSubmitting || isUndoing
                         ? "bg-muted text-muted-foreground cursor-not-allowed border border-border"
                         : "bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white shadow-xs active:scale-[0.98]"
                     )}
@@ -522,13 +605,13 @@ export function LocationOperatorStation({
             )}
 
             {/* =====================================================================
-                RECORDED CONFIRMATION STATE (Shows state + timestamp)
+                RECORDED CONFIRMATION STATE (Shows state + timestamp + UNDO ACTION)
                ===================================================================== */}
             {recordedState && (
               <div className="space-y-4 pt-1 animate-in fade-in-50 duration-200">
                 <div
                   className={cn(
-                    "p-5 rounded-xl border text-center space-y-2",
+                    "p-5 rounded-xl border text-center space-y-3",
                     recordedState.result === "PASS"
                       ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-950 dark:text-emerald-100"
                       : "border-rose-500/40 bg-rose-500/10 text-rose-950 dark:text-rose-100"
@@ -551,10 +634,34 @@ export function LocationOperatorStation({
                   </div>
 
                   {recordedState.details && (
-                    <p className="text-xs font-medium opacity-90 pt-1">
+                    <p className="text-xs font-medium opacity-90">
                       {recordedState.details}
                     </p>
                   )}
+
+                  {/* UNDO MISCLICK ACTION */}
+                  <div className="pt-2 border-t border-border/40 flex justify-center">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={isUndoing}
+                      onClick={handleUndoMisclick}
+                      className="h-9 px-3.5 text-xs font-bold text-amber-800 dark:text-amber-300 border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 cursor-pointer gap-1.5"
+                    >
+                      {isUndoing ? (
+                        <>
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                          <span>Undoing Misclick…</span>
+                        </>
+                      ) : (
+                        <>
+                          <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Undo Misclick / Revert Decision</span>
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 </div>
               </div>
             )}
@@ -582,6 +689,14 @@ export function LocationOperatorStation({
       <div className="mt-8">
         <OperatorRulesDrawer />
       </div>
+
+      {/* Station Switcher Modal */}
+      <StationSwitcherModal
+        isOpen={isSwitcherOpen}
+        onClose={() => setIsSwitcherOpen(false)}
+        currentStation={activeStation}
+        onStationSwitched={(newStation) => setActiveStation(newStation)}
+      />
     </div>
   );
 }

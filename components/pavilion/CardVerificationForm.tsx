@@ -152,17 +152,17 @@ export function CardVerificationForm({
   return (
     <div
       data-testid="card-verification-form"
-      className="bg-white rounded-2xl shadow-xs border border-gray-200 p-6 sm:p-8 max-w-2xl mx-auto space-y-6"
+      className="bg-card rounded-2xl shadow-xs border border-border p-6 sm:p-8 max-w-2xl mx-auto space-y-6"
     >
       {/* Header */}
-      <div className="border-b border-gray-100 pb-4">
-        <span className="text-2xs font-bold uppercase tracking-wider text-blue-600 block">
+      <div className="border-b border-border pb-4">
+        <span className="text-2xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block">
           Stage {stageNumber} Release Verification
         </span>
-        <h1 className="text-2xl font-black text-gray-900 tracking-tight mt-1">
+        <h1 className="text-2xl font-black text-foreground tracking-tight mt-1">
           Verify Physical Card — Team {teamId}
         </h1>
-        <p className="text-xs text-gray-500 mt-1">
+        <p className="text-xs text-muted-foreground mt-1">
           Inspect the team&apos;s physical route card before releasing Stage {nextStage}.
         </p>
       </div>
@@ -171,13 +171,13 @@ export function CardVerificationForm({
       {errorMessage && (
         <div
           data-testid="error-banner"
-          className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold flex items-center justify-between"
+          className="p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-xs font-semibold flex items-center justify-between"
         >
           <span>{errorMessage}</span>
           <button
             type="button"
             onClick={() => setErrorMessage(null)}
-            className="text-red-600 font-bold ml-2 underline text-2xs cursor-pointer"
+            className="text-destructive font-bold ml-2 underline text-2xs cursor-pointer"
           >
             Dismiss
           </button>
@@ -186,7 +186,7 @@ export function CardVerificationForm({
 
       {/* Verification List for Required Stage Locations */}
       <div className="space-y-4">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-gray-600">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
           Required Stage {stageNumber} Locations
         </h2>
 
@@ -209,31 +209,31 @@ export function CardVerificationForm({
               data-testid={`verification-item-${loc.location_code}`}
               className={`p-5 rounded-2xl border transition-all space-y-3 ${
                 isRed
-                  ? "bg-red-50/70 border-red-300"
+                  ? "bg-destructive/10 border-destructive/40"
                   : isOrange
-                  ? "bg-amber-50/70 border-amber-300"
+                  ? "bg-amber-500/10 border-amber-500/40"
                   : isGreen
-                  ? "bg-green-50/70 border-green-300"
-                  : "bg-gray-50 border-gray-200"
+                  ? "bg-emerald-500/10 border-emerald-500/40"
+                  : "bg-muted/40 border-border"
               }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-base font-black px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-gray-900 shadow-2xs">
+                  <span className="font-mono text-base font-black px-2.5 py-1 rounded-lg bg-card border border-border text-foreground shadow-2xs">
                     {loc.location_code}
                   </span>
                   <div>
-                    <h3 className="font-bold text-sm text-gray-900">
+                    <h3 className="font-bold text-sm text-foreground">
                       {loc.location_name}
                     </h3>
-                    <div className="text-2xs text-gray-500 flex items-center gap-1.5 mt-0.5">
+                    <div className="text-2xs text-muted-foreground flex items-center gap-1.5 mt-0.5">
                       <span>Database:</span>
                       {isDbComplete ? (
-                        <span className="font-bold text-green-700">
+                        <span className="font-bold text-emerald-600 dark:text-emerald-400">
                           COMPLETE ✓ {loc.completed_at_ist ? `(${loc.completed_at_ist})` : ""}
                         </span>
                       ) : (
-                        <span className="font-bold text-red-600">
+                        <span className="font-bold text-destructive">
                           INCOMPLETE ✗
                         </span>
                       )}
@@ -242,7 +242,7 @@ export function CardVerificationForm({
                 </div>
 
                 {/* Checkbox: Sticker present on physical card? */}
-                <label className="flex items-center gap-2.5 cursor-pointer bg-white px-3.5 py-2 rounded-xl border border-gray-200 shadow-2xs hover:bg-gray-50 select-none">
+                <label className="flex items-center gap-2.5 cursor-pointer bg-card px-3.5 py-2 rounded-xl border border-border shadow-2xs hover:bg-muted/60 select-none">
                   <input
                     type="checkbox"
                     data-testid={`checkbox-sticker-${loc.location_code}`}
@@ -250,9 +250,9 @@ export function CardVerificationForm({
                     onChange={(e) =>
                       handleStickerToggle(loc.location_code, e.target.checked)
                     }
-                    className="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer"
+                    className="w-4 h-4 text-primary rounded border-input focus:ring-primary cursor-pointer"
                   />
-                  <span className="text-xs font-bold text-gray-800">
+                  <span className="text-xs font-bold text-foreground">
                     Sticker present on card?
                   </span>
                 </label>
@@ -263,7 +263,7 @@ export function CardVerificationForm({
               {isGreen && (
                 <div
                   data-testid={`status-${loc.location_code}-matched`}
-                  className="text-xs font-bold text-green-800 flex items-center gap-2 pt-1 border-t border-green-200"
+                  className="text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-2 pt-1 border-t border-emerald-500/30"
                 >
                   <span>✓</span>
                   <span>Physical sticker verified &amp; matches database record.</span>
@@ -274,16 +274,16 @@ export function CardVerificationForm({
               {isOrange && (
                 <div
                   data-testid={`status-${loc.location_code}-warning`}
-                  className="space-y-2 pt-2 border-t border-amber-200"
+                  className="space-y-2 pt-2 border-t border-amber-500/30"
                 >
-                  <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                  <div className="text-xs font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
                     <span>⚠</span>
                     <span>Warning: Sticker missing on physical card.</span>
                   </div>
-                  <p className="text-2xs text-amber-800">
+                  <p className="text-2xs text-amber-800 dark:text-amber-200">
                     Database record is complete. You may still proceed with release (database is authoritative).
                   </p>
-                  <label className="flex items-center gap-2 text-2xs font-bold text-amber-950 cursor-pointer">
+                  <label className="flex items-center gap-2 text-2xs font-bold text-amber-950 dark:text-amber-200 cursor-pointer">
                     <input
                       type="checkbox"
                       data-testid={`checkbox-log-discrepancy-${loc.location_code}`}
@@ -302,13 +302,13 @@ export function CardVerificationForm({
               {isRed && (
                 <div
                   data-testid={`status-${loc.location_code}-blocked`}
-                  className="space-y-1.5 pt-2 border-t border-red-200"
+                  className="space-y-1.5 pt-2 border-t border-destructive/30"
                 >
-                  <div className="text-xs font-black text-red-900 flex items-center gap-1.5">
+                  <div className="text-xs font-black text-destructive flex items-center gap-1.5">
                     <span>⛔</span>
                     <span>BLOCKED: Sticker present but NO database completion!</span>
                   </div>
-                  <p className="text-2xs font-semibold text-red-700">
+                  <p className="text-2xs font-semibold text-destructive/90">
                     Cannot release stage. A sticker is present on card without corresponding database record. Anomaly flag logged.
                   </p>
                 </div>
@@ -319,11 +319,11 @@ export function CardVerificationForm({
       </div>
 
       {/* Confirmation Actions */}
-      <div className="pt-4 border-t border-gray-100 space-y-3">
+      <div className="pt-4 border-t border-border space-y-3">
         {hasRedBlock && (
           <p
             data-testid="blocked-warning-text"
-            className="text-xs font-bold text-red-600 text-center"
+            className="text-xs font-bold text-destructive text-center"
           >
             Stage release is BLOCKED due to unverified sticker discrepancy.
           </p>
@@ -336,14 +336,14 @@ export function CardVerificationForm({
           onClick={handleRelease}
           className={`w-full py-4 px-6 rounded-2xl font-black text-base tracking-wide shadow-md transition-all text-center flex items-center justify-center gap-2 ${
             canRelease
-              ? "bg-green-600 hover:bg-green-700 active:bg-green-800 text-white cursor-pointer shadow-green-600/20 hover:shadow-lg"
-              : "bg-gray-200 text-gray-400 cursor-not-allowed border border-gray-200 shadow-none"
+              ? "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white cursor-pointer shadow-emerald-600/20 hover:shadow-lg"
+              : "bg-muted text-muted-foreground cursor-not-allowed border border-border shadow-none"
           }`}
         >
           {isSubmitting ? (
             <>
               <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-              <span>Releasing Stage...</span>
+              <span>Releasing Stage…</span>
             </>
           ) : (
             <span>RELEASE STAGE {nextStage}</span>
@@ -353,3 +353,4 @@ export function CardVerificationForm({
     </div>
   );
 }
+

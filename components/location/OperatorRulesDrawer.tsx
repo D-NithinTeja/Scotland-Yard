@@ -4,39 +4,63 @@ import { useState } from "react";
 import { BookOpen, X, CheckSquare, ShieldAlert, Users, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function OperatorRulesDrawer() {
-  const [isOpen, setIsOpen] = useState(false);
+export interface OperatorRulesDrawerProps {
+  isOpen?: boolean;
+  onClose?: () => void;
+  showTrigger?: boolean;
+}
+
+export function OperatorRulesDrawer({
+  isOpen: controlledIsOpen,
+  onClose: controlledOnClose,
+  showTrigger = true,
+}: OperatorRulesDrawerProps = {}) {
+  const [internalIsOpen, setInternalIsOpen] = useState(false);
+
+  const isControlled = typeof controlledIsOpen === "boolean";
+  const open = isControlled ? controlledIsOpen : internalIsOpen;
+
+  const handleClose = () => {
+    if (isControlled) {
+      controlledOnClose?.();
+    } else {
+      setInternalIsOpen(false);
+    }
+  };
+
+  const handleOpen = () => {
+    if (!isControlled) {
+      setInternalIsOpen(true);
+    }
+  };
 
   return (
     <>
-      {/* Fixed Sticky Bottom Rules Bar */}
-      <nav aria-label="Rules and quick actions" className="sticky bottom-0 left-0 right-0 z-20 w-full bg-background/90 backdrop-blur-md border-t border-border py-2.5 px-4">
-        <div className="max-w-md mx-auto flex items-center justify-between gap-3">
-          <span className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Station Protocol
-          </span>
+      {/* Quick Action Rules Trigger Button */}
+      {showTrigger && (
+        <nav aria-label="Rules and quick actions" className="w-full flex items-center justify-center py-2">
           <Button
             type="button"
             variant="outline"
             size="sm"
-            onClick={() => setIsOpen(true)}
-            className="h-9 px-3.5 text-xs font-semibold rounded-lg border-border text-foreground hover:bg-muted cursor-pointer flex items-center gap-1.5 shadow-2xs"
+            onClick={handleOpen}
+            className="h-10 px-4 text-xs font-semibold rounded-xl border-border/80 text-muted-foreground hover:text-foreground hover:bg-muted/60 cursor-pointer flex items-center gap-2 shadow-2xs"
           >
             <BookOpen className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-            <span>Rules</span>
+            <span>Station Protocol &amp; Rules</span>
           </Button>
-        </div>
-      </nav>
+        </nav>
+      )}
 
       {/* Rules Modal / Sheet */}
-      {isOpen && (
+      {open && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="rules-dialog-title"
           className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4 animate-in fade-in-0 duration-150"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setIsOpen(false);
+            if (e.target === e.currentTarget) handleClose();
           }}
         >
           <div className="w-full max-w-md bg-card border-t sm:border border-border rounded-t-2xl sm:rounded-2xl shadow-xl overflow-hidden max-h-[85vh] flex flex-col animate-in slide-in-from-bottom duration-200">
@@ -50,7 +74,7 @@ export function OperatorRulesDrawer() {
               </div>
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={handleClose}
                 className="h-8 w-8 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer transition-colors"
                 aria-label="Close rules"
               >
@@ -125,7 +149,7 @@ export function OperatorRulesDrawer() {
             <div className="p-4 border-t border-border bg-muted/20">
               <Button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={handleClose}
                 className="w-full h-11 text-xs font-bold tracking-wide rounded-lg cursor-pointer"
               >
                 Close Rules

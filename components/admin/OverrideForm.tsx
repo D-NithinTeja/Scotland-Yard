@@ -99,20 +99,20 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-xs border border-gray-200 p-6 md:p-8 space-y-6">
-      <div className="pb-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div className="bg-card rounded-2xl shadow-xs border border-border p-5 sm:p-7 md:p-8 space-y-6">
+      <div className="pb-5 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h2 className="text-xl font-bold text-gray-900">
+          <h2 className="text-xl font-bold text-foreground">
             Super Admin State Override
           </h2>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             Perform administrative corrections when exceptional real-world conditions require manual intervention.
           </p>
         </div>
         {teamId && (
           <Link
             href={`/admin/teams/${teamId.toUpperCase()}/history`}
-            className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-gray-200 text-blue-600 hover:bg-gray-50 transition-colors inline-flex items-center gap-1"
+            className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-border text-primary hover:bg-muted/50 transition-colors inline-flex items-center gap-1.5 self-start sm:self-auto"
           >
             <span>📜</span> View Team History
           </Link>
@@ -122,9 +122,9 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
       {error && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-start gap-3"
+          className="p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-xs flex items-start gap-3"
         >
-          <span className="font-bold text-red-600 shrink-0">!</span>
+          <span className="font-bold shrink-0">!</span>
           <span>{error}</span>
         </div>
       )}
@@ -132,9 +132,9 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
       {success && (
         <div
           role="status"
-          className="p-4 rounded-xl bg-green-50 border border-green-200 text-green-900 text-xs flex flex-col gap-2"
+          className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-950 dark:text-emerald-200 text-xs flex flex-col gap-2"
         >
-          <div className="flex items-center gap-2 font-bold text-green-800">
+          <div className="flex items-center gap-2 font-bold text-emerald-800 dark:text-emerald-300">
             <span>✓</span>
             <span>{success}</span>
           </div>
@@ -142,7 +142,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
             <div className="pt-1">
               <Link
                 href={`/admin/teams/${teamId.toUpperCase()}/history`}
-                className="underline font-semibold text-green-950"
+                className="underline font-semibold text-emerald-950 dark:text-emerald-100"
               >
                 Inspect New Audit Log Entry →
               </Link>
@@ -162,9 +162,9 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
         <div>
           <label
             htmlFor="override-team-id"
-            className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1"
+            className="block text-xs font-bold uppercase tracking-wider text-foreground mb-1"
           >
-            Target Team ID <span className="text-red-500">*</span>
+            Target Team ID <span className="text-destructive">*</span>
           </label>
           <input
             id="override-team-id"
@@ -174,7 +174,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
             onChange={(e) => setTeamId(e.target.value.toUpperCase())}
             placeholder="e.g. W001, M015, D120"
             disabled={loading}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-300 font-mono font-bold text-sm uppercase text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 bg-white"
+            className="w-full px-4 py-2.5 rounded-xl border border-input font-mono font-bold text-sm uppercase text-foreground focus-visible:ring-2 focus-visible:ring-purple-500 bg-background"
           />
         </div>
 
@@ -182,16 +182,16 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
         <div>
           <label
             htmlFor="override-type-select"
-            className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1"
+            className="block text-xs font-bold uppercase tracking-wider text-foreground mb-1"
           >
-            Correction Action Type <span className="text-red-500">*</span>
+            Correction Action Type <span className="text-destructive">*</span>
           </label>
           <select
             id="override-type-select"
             value={overrideType}
             onChange={(e) => setOverrideType(e.target.value as OverrideType)}
             disabled={loading}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 bg-white"
+            className="w-full px-4 py-2.5 rounded-xl border border-input text-sm font-semibold text-foreground focus-visible:ring-2 focus-visible:ring-purple-500 bg-background"
           >
             <option value="SET_STAGE">SET_STAGE — Change Team's Current Stage</option>
             <option value="MARK_LOCATION_COMPLETE">MARK_LOCATION_COMPLETE — Add Location Completion</option>
@@ -202,8 +202,8 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
         </div>
 
         {/* Contextual Input Section */}
-        <div className="p-4 rounded-xl bg-purple-50/40 border border-purple-100 space-y-4">
-          <span className="block text-[11px] font-bold uppercase tracking-wider text-purple-900">
+        <div className="p-4 rounded-xl bg-purple-500/10 border border-purple-500/20 space-y-4">
+          <span className="block text-2xs font-bold uppercase tracking-wider text-purple-900 dark:text-purple-300">
             Action Parameters ({overrideType})
           </span>
 
@@ -211,7 +211,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
             <div>
               <label
                 htmlFor="override-stage-select"
-                className="block text-xs font-semibold text-gray-700 mb-1"
+                className="block text-xs font-semibold text-foreground mb-1"
               >
                 Set Stage To:
               </label>
@@ -220,7 +220,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
                 value={stage}
                 onChange={(e) => setStage(Number(e.target.value))}
                 disabled={loading}
-                className="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white"
+                className="w-full px-3 py-2 rounded-lg border border-input text-sm bg-background text-foreground"
               >
                 <option value={1}>Stage 1</option>
                 <option value={2}>Stage 2</option>
@@ -234,7 +234,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
               <div>
                 <label
                   htmlFor="override-location-select"
-                  className="block text-xs font-semibold text-gray-700 mb-1"
+                  className="block text-xs font-semibold text-foreground mb-1"
                 >
                   Location:
                 </label>
@@ -243,7 +243,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
                   value={locationCode}
                   onChange={(e) => setLocationCode(e.target.value)}
                   disabled={loading}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white"
+                  className="w-full px-3 py-2 rounded-lg border border-input text-sm bg-background text-foreground"
                 >
                   {STATIONS.map((s) => (
                     <option key={s.code} value={s.code}>
@@ -255,7 +255,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
               <div>
                 <label
                   htmlFor="override-comp-type"
-                  className="block text-xs font-semibold text-gray-700 mb-1"
+                  className="block text-xs font-semibold text-foreground mb-1"
                 >
                   Completion Type:
                 </label>
@@ -264,7 +264,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
                   value={completionType}
                   onChange={(e) => setCompletionType(e.target.value as any)}
                   disabled={loading}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white"
+                  className="w-full px-3 py-2 rounded-lg border border-input text-sm bg-background text-foreground"
                 >
                   <option value="NORMAL">NORMAL Completion</option>
                   <option value="REMEDIAL">REMEDIAL Completion</option>
@@ -277,7 +277,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
             <div>
               <label
                 htmlFor="override-remove-location"
-                className="block text-xs font-semibold text-gray-700 mb-1"
+                className="block text-xs font-semibold text-foreground mb-1"
               >
                 Location to Void:
               </label>
@@ -286,7 +286,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
                 value={locationCode}
                 onChange={(e) => setLocationCode(e.target.value)}
                 disabled={loading}
-                className="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white"
+                className="w-full px-3 py-2 rounded-lg border border-input text-sm bg-background text-foreground"
               >
                 {STATIONS.map((s) => (
                   <option key={s.code} value={s.code}>
@@ -301,7 +301,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
             <div>
               <label
                 htmlFor="override-assignment-id"
-                className="block text-xs font-semibold text-gray-700 mb-1"
+                className="block text-xs font-semibold text-foreground mb-1"
               >
                 Remedial Assignment UUID:
               </label>
@@ -313,7 +313,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
                 onChange={(e) => setAssignmentId(e.target.value)}
                 placeholder="Paste assignment UUID"
                 disabled={loading}
-                className="w-full px-3 py-2 rounded-lg border border-gray-300 font-mono text-xs bg-white"
+                className="w-full px-3 py-2 rounded-lg border border-input font-mono text-xs bg-background text-foreground"
               />
             </div>
           )}
@@ -324,7 +324,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
                 <div>
                   <label
                     htmlFor="override-member-pos"
-                    className="block text-xs font-semibold text-gray-700 mb-1"
+                    className="block text-xs font-semibold text-foreground mb-1"
                   >
                     Participant #:
                   </label>
@@ -333,7 +333,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
                     value={position}
                     onChange={(e) => setPosition(Number(e.target.value))}
                     disabled={loading}
-                    className="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white"
+                    className="w-full px-3 py-2 rounded-lg border border-input text-sm bg-background text-foreground"
                   >
                     <option value={1}>Participant 1</option>
                     <option value={2}>Participant 2</option>
@@ -343,7 +343,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
                 <div>
                   <label
                     htmlFor="override-member-name"
-                    className="block text-xs font-semibold text-gray-700 mb-1"
+                    className="block text-xs font-semibold text-foreground mb-1"
                   >
                     Correct Full Name:
                   </label>
@@ -355,13 +355,13 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
                     onChange={(e) => setMemberName(e.target.value)}
                     placeholder="Updated name"
                     disabled={loading}
-                    className="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white"
+                    className="w-full px-3 py-2 rounded-lg border border-input text-sm bg-background text-foreground"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="override-member-roll"
-                    className="block text-xs font-semibold text-gray-700 mb-1"
+                    className="block text-xs font-semibold text-foreground mb-1"
                   >
                     Roll Number:
                   </label>
@@ -372,7 +372,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
                     onChange={(e) => setMemberRoll(e.target.value)}
                     placeholder="Optional roll"
                     disabled={loading}
-                    className="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white"
+                    className="w-full px-3 py-2 rounded-lg border border-input text-sm bg-background text-foreground"
                   />
                 </div>
               </div>
@@ -385,13 +385,13 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
           <div className="flex items-center justify-between mb-1">
             <label
               htmlFor="override-reason"
-              className="block text-xs font-bold uppercase tracking-wider text-gray-700"
+              className="block text-xs font-bold uppercase tracking-wider text-foreground"
             >
-              Mandatory Justification Reason <span className="text-red-500">*</span>
+              Mandatory Justification Reason <span className="text-destructive">*</span>
             </label>
             <span
-              className={`text-[11px] font-mono font-semibold ${
-                isReasonValid ? "text-emerald-700" : "text-amber-700"
+              className={`text-2xs font-mono font-semibold ${
+                isReasonValid ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"
               }`}
               data-testid="reason-char-count"
             >
@@ -406,7 +406,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
             onChange={(e) => setReason(e.target.value)}
             placeholder="Explain why this manual override is necessary (e.g. volunteer device ran out of battery, station equipment issue, participant emergency)..."
             disabled={loading}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 bg-white"
+            className="w-full px-4 py-2.5 rounded-xl border border-input text-sm text-foreground focus-visible:ring-2 focus-visible:ring-purple-500 bg-background"
           />
         </div>
 
@@ -416,7 +416,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
             type="submit"
             disabled={isSubmitDisabled}
             data-testid="submit-override-btn"
-            className="w-full py-3 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow-xs transition-colors focus:ring-2 focus:ring-purple-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full py-3.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow-xs transition-colors focus-visible:ring-2 focus-visible:ring-purple-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
           >
             Review &amp; Apply Override
           </button>
@@ -428,35 +428,35 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
         >
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl border border-gray-200">
+          <div className="bg-card text-card-foreground rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl border border-border">
             <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg shrink-0">
+              <span className="w-10 h-10 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold text-lg shrink-0 border border-purple-500/20">
                 ⚠
               </span>
               <div>
-                <h3 className="text-base font-bold text-gray-900">
+                <h3 className="text-base font-bold text-foreground">
                   Confirm Manual Override
                 </h3>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-muted-foreground">
                   This action bypasses standard game state rules and creates an immutable audit entry.
                 </p>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200 text-xs space-y-1.5 font-mono">
+            <div className="p-3.5 rounded-xl bg-muted/40 border border-border text-xs space-y-1.5 font-mono">
               <div>
-                <span className="text-gray-500">Target Team: </span>
-                <span className="font-bold text-gray-900">{teamId.toUpperCase()}</span>
+                <span className="text-muted-foreground">Target Team: </span>
+                <span className="font-bold text-foreground">{teamId.toUpperCase()}</span>
               </div>
               <div>
-                <span className="text-gray-500">Action: </span>
-                <span className="font-bold text-purple-700">{overrideType}</span>
+                <span className="text-muted-foreground">Action: </span>
+                <span className="font-bold text-purple-600 dark:text-purple-400">{overrideType}</span>
               </div>
               <div>
-                <span className="text-gray-500">Reason: </span>
-                <span className="font-sans text-gray-800">{reason}</span>
+                <span className="text-muted-foreground">Reason: </span>
+                <span className="font-sans text-foreground">{reason}</span>
               </div>
             </div>
 
@@ -465,7 +465,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
                 type="button"
                 onClick={() => setConfirmOpen(false)}
                 disabled={loading}
-                className="px-4 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                className="px-4 py-2 rounded-xl border border-border text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
               >
                 Cancel
               </button>
@@ -474,7 +474,7 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
                 onClick={handleApplyOverride}
                 disabled={loading}
                 data-testid="confirm-apply-btn"
-                className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-xs flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-xs flex items-center gap-1.5 cursor-pointer"
               >
                 {loading ? "Applying..." : "Confirm & Commit Override"}
               </button>
@@ -485,3 +485,4 @@ export function OverrideForm({ initialTeamId = "", onSuccess }: OverrideFormProp
     </div>
   );
 }
+

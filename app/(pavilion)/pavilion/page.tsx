@@ -1,8 +1,6 @@
-import { logout } from "@/app/(auth)/login/actions";
 import { TeamLookupForm } from "@/components/pavilion/TeamLookupForm";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Building2, LogOut, ClipboardList } from "lucide-react";
+import { Building2, ClipboardList, CheckCircle2, AlertTriangle, ShieldCheck, Zap } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -12,83 +10,102 @@ export const metadata: Metadata = {
 
 export default function PavilionPage() {
   return (
-    <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8 text-foreground">
-      <div className="max-w-3xl mx-auto space-y-6">
-        {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold">
-              <Building2 className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-foreground">
-                Pavilion Central Station
-              </h1>
-              <p className="text-xs font-semibold text-primary mt-0.5">
-                Role: Pavilion Operator · Central Operations Desk
-              </p>
-            </div>
+    <div className="w-full max-w-4xl mx-auto px-4 py-4 sm:py-6 lg:py-8 space-y-6">
+      {/* 1. Station Brand Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 border border-blue-500/20 flex items-center justify-center font-bold shadow-2xs">
+            <Building2 className="h-5 w-5" aria-hidden="true" />
           </div>
-          <form action={logout}>
-            <Button
-              type="submit"
-              variant="outline"
-              size="sm"
-              className="text-xs"
-            >
-              <LogOut className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
-              Sign out
-            </Button>
-          </form>
+          <div>
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-foreground">
+              Pavilion Central Desk
+            </h1>
+            <p className="text-xs text-muted-foreground font-medium">
+              Stage verification, envelope releases, and final finish recording
+            </p>
+          </div>
         </div>
 
-        {/* Team Lookup Card */}
-        <Card className="shadow-xs">
-          <CardHeader className="pb-4">
-            <CardTitle className="text-lg font-bold">Team Lookup</CardTitle>
-            <CardDescription className="text-xs">
-              Look up any team by Team ID to inspect location completion progress, remedial tasks, or release the next stage.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <TeamLookupForm />
-          </CardContent>
-        </Card>
-
-        {/* Operational Checklist / Guidance */}
-        <div className="rounded-xl border border-border bg-muted/40 p-5 space-y-3">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground flex items-center gap-1.5">
-            <ClipboardList className="h-4 w-4 text-primary" aria-hidden="true" />
-            Pavilion Operator Protocol & Verification Rules
-          </h3>
-          <ul className="space-y-2 text-xs text-muted-foreground">
-            <li className="flex items-start gap-2">
-              <span className="font-bold text-foreground shrink-0">1.</span>
-              <span>
-                <strong className="text-foreground">Identity Check:</strong> Verify all 3 team members are physically present at the Pavilion before releasing stage clues or issuing replacement cards.
-              </span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="font-bold text-foreground shrink-0">2.</span>
-              <span>
-                <strong className="text-foreground">Digital Verification:</strong> Both stations in the current stage must show <strong className="text-foreground">COMPLETE ✓</strong> in the system before releasing the next stage envelope.
-              </span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="font-bold text-foreground shrink-0">3.</span>
-              <span>
-                <strong className="text-foreground">Remedial Resolution:</strong> Teams with a <strong className="text-amber-600 dark:text-amber-400">REMEDIAL PENDING ⚠</strong> badge must complete their assigned remedial station first.
-              </span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="font-bold text-foreground shrink-0">4.</span>
-              <span>
-                <strong className="text-foreground">Final Finish:</strong> Teams completing Stage 3 must have their official finish timestamp recorded upon returning to the Pavilion.
-              </span>
-            </li>
-          </ul>
+        <div className="flex items-center gap-2">
+          <span className="px-2.5 py-1 rounded-md text-2xs font-mono font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/30 uppercase">
+            Active Central Hub
+          </span>
         </div>
       </div>
-    </main>
+
+      {/* 2. Team Lookup Card */}
+      <Card className="shadow-xs border-border/80">
+        <CardHeader className="pb-3">
+          <div className="flex items-center gap-2">
+            <Zap className="h-4 w-4 text-primary" aria-hidden="true" />
+            <CardTitle className="text-base font-bold">Fast Team Lookup</CardTitle>
+          </div>
+          <CardDescription className="text-xs text-muted-foreground">
+            Enter team ID to inspect station completions, resolve remedial tasks, or authorize stage release.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <TeamLookupForm />
+        </CardContent>
+      </Card>
+
+      {/* 3. Operational Protocols & Rules Reference */}
+      <div className="rounded-2xl border border-border bg-card p-5 space-y-4 shadow-xs">
+        <div className="flex items-center gap-2 pb-2 border-b border-border/60">
+          <ClipboardList className="h-4 w-4 text-primary" aria-hidden="true" />
+          <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
+            Pavilion Protocol & Verification Matrix
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {/* Rule 1: Physical Verification */}
+          <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-foreground">
+              <ShieldCheck className="h-4 w-4 text-blue-500 shrink-0" aria-hidden="true" />
+              <span>1. 3-Member Physical Presence</span>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Verify all 3 registered team members are physically standing at the Pavilion desk before handing over stage envelopes or issuing cards.
+            </p>
+          </div>
+
+          {/* Rule 2: Database Authority */}
+          <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-foreground">
+              <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" aria-hidden="true" />
+              <span>2. Verified Digital Completion</span>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Both required stations in the stage must have database-confirmed completions before unlocking the release button.
+            </p>
+          </div>
+
+          {/* Rule 3: Remedial Requirements */}
+          <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-foreground">
+              <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0" aria-hidden="true" />
+              <span>3. Remedial Task Resolution</span>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Teams with <strong className="text-amber-600 dark:text-amber-400">REMEDIAL PENDING</strong> must complete their remedial station before advancing to the next stage.
+            </p>
+          </div>
+
+          {/* Rule 4: Stage 3 Final Finish */}
+          <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-foreground">
+              <CheckCircle2 className="h-4 w-4 text-purple-500 shrink-0" aria-hidden="true" />
+              <span>4. Official Finish Recording</span>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Upon completing Stage 3, inspect both stickers and click <strong className="text-purple-600 dark:text-purple-400">RECORD FINAL FINISH</strong> to lock the immutable server timestamp.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
+
