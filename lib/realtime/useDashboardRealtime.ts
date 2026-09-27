@@ -98,6 +98,7 @@ export function useDashboardRealtime(
 
   const [stats, setStats] = useState<DashboardStats>(initialStats);
   const [isLive, setIsLive] = useState(false);
+  const isLiveRef = useRef(false);
   const [lastUpdated, setLastUpdated] = useState<string>(
     initialStats.generated_at_ist || toIST(new Date())
   );
@@ -158,23 +159,26 @@ export function useDashboardRealtime(
         onStatusChange: (status: string) => {
           if (!isMountedRef.current) return;
           if (status === "SUBSCRIBED") {
+            isLiveRef.current = true;
             setIsLive(true);
           } else if (
             status === "CHANNEL_ERROR" ||
             status === "TIMED_OUT" ||
             status === "CLOSED"
           ) {
+            isLiveRef.current = false;
             setIsLive(false);
           }
         },
       });
     } catch {
+      isLiveRef.current = false;
       setIsLive(false);
     }
 
     // Graceful fallback: Polling interval if Realtime is not active
     const pollingInterval = setInterval(() => {
-      if (!isLive) {
+      if (!isLiveRef.current) {
         fetchDashboard();
       }
     }, pollingIntervalMs);
@@ -190,7 +194,7 @@ export function useDashboardRealtime(
         sub.unsubscribe();
       }
     };
-  }, [enabled, fetchDashboard, triggerDebouncedRefetch, isLive, pollingIntervalMs]);
+  }, [enabled, fetchDashboard, triggerDebouncedRefetch, pollingIntervalMs]);
 
   return {
     stats,

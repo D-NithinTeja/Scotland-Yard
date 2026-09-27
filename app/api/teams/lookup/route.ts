@@ -106,7 +106,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // 3. Compute derived state
+  // 2. Compute derived state
   const result = computeTeamStatus(
     team,
     completionsRes.data || [],

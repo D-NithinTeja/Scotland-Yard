@@ -88,13 +88,13 @@ export function AppSidebar({
           description: "Leaderboard & metrics",
         },
         {
-          label: "Teams & Rosters",
+          label: "Team Management",
           href: "/admin/teams",
           icon: Users,
           description: "Manage 120+ teams",
         },
         {
-          label: "Staff Provisioning",
+          label: "User Management",
           href: "/admin/users",
           icon: UserCheck,
           description: "Operator accounts",

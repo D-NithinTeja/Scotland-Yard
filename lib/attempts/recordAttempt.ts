@@ -174,32 +174,36 @@ export async function recordGameAttempt(
     };
   }
 
-  // 5. If single-action fail: record all remaining attempts up to attempt 3
+  // 5. If single-action fail: record all remaining attempts up to attempt 3 in a single batch insert
   if (result === "FAIL" && singleActionFail) {
-    let lastAttemptRow: any = null;
+    const rowsToInsert = [];
     for (let attNum = attemptNumber; attNum <= 3; attNum++) {
-      const { data: attemptRow, error: insertError } = await supabase
-        .from("game_attempts")
-        .insert({
-          team_id: teamId,
-          location_code: station,
-          attempt_number: attNum,
-          result: "FAIL",
-          operator_id: operatorId,
-        })
-        .select("id, created_at")
-        .single();
-
-      if (insertError) {
-        return {
-          data: null,
-          error: insertError.message,
-          code: "DB_ERROR",
-          status: 500,
-        };
-      }
-      lastAttemptRow = attemptRow;
+      rowsToInsert.push({
+        team_id: teamId,
+        location_code: station,
+        attempt_number: attNum,
+        result: "FAIL",
+        operator_id: operatorId,
+      });
     }
+
+    const { data: insertedRows, error: insertError } = await supabase
+      .from("game_attempts")
+      .insert(rowsToInsert)
+      .select("id, created_at");
+
+    if (insertError) {
+      return {
+        data: null,
+        error: insertError.message,
+        code: "DB_ERROR",
+        status: 500,
+      };
+    }
+
+    const lastAttemptRow = Array.isArray(insertedRows)
+      ? insertedRows[insertedRows.length - 1]
+      : insertedRows;
 
     // Append audit log for single-action fail completion
     if (lastAttemptRow) {

@@ -142,8 +142,8 @@ export function LocationOperatorStation({
     const isRemedialVisit = eligibility.status === "AUTHORIZED_AS_REMEDIAL";
 
     try {
-      // 1. Record Game Attempt
-      const attemptRes = await fetch("/api/location/game-attempts", {
+      // 1. Concurrently trigger attempt recording (and completion if PASS)
+      const attemptPromise = fetch("/api/location/game-attempts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -154,38 +154,64 @@ export function LocationOperatorStation({
         }),
       });
 
-      const attemptData = await attemptRes.json();
+      const completePromise =
+        decision === "PASS"
+          ? fetch("/api/location/complete", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                team_id: teamId,
+                completion_type: isRemedialVisit ? "REMEDIAL" : "NORMAL",
+                location_code: currentStationCode,
+              }),
+            })
+          : null;
 
-      if (!attemptRes.ok) {
-        throw new Error(attemptData.error || "Failed to record game attempt.");
-      }
+      let attemptData: any = null;
+      let recordedTime = "";
 
-      // 2. If PASS, record completion
-      if (decision === "PASS") {
-        try {
-          await fetch("/api/location/complete", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              team_id: teamId,
-              completion_type: isRemedialVisit ? "REMEDIAL" : "NORMAL",
-              location_code: currentStationCode,
-            }),
-          });
-        } catch {
-          // Attempt recorded; completion can proceed
+      if (decision === "PASS" && completePromise) {
+        const [attemptRes, completeRes] = await Promise.all([
+          attemptPromise,
+          completePromise,
+        ]);
+
+        attemptData = await attemptRes.json();
+        const completeData = await completeRes.json();
+
+        if (!attemptRes.ok) {
+          throw new Error(attemptData.error || "Failed to record game attempt.");
         }
-      }
+        if (!completeRes.ok) {
+          throw new Error(completeData.error || "Failed to record location completion.");
+        }
 
-      // Format server or client timestamp
-      const recordedTime =
-        attemptData.created_at_ist ||
-        new Date().toLocaleTimeString("en-IN", {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true,
-        }) + " IST";
+        recordedTime =
+          completeData?.data?.completed_at_ist ||
+          attemptData?.created_at_ist ||
+          new Date().toLocaleTimeString("en-IN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true,
+          }) + " IST";
+      } else {
+        const attemptRes = await attemptPromise;
+        attemptData = await attemptRes.json();
+
+        if (!attemptRes.ok) {
+          throw new Error(attemptData.error || "Failed to record game attempt.");
+        }
+
+        recordedTime =
+          attemptData?.created_at_ist ||
+          new Date().toLocaleTimeString("en-IN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true,
+          }) + " IST";
+      }
 
       setRecordedState({
         result: decision,
