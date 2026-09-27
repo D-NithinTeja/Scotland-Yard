@@ -31,6 +31,27 @@
     --ring: 221 83% 53%;
 
     --radius: 0.75rem;
+
+    /* Semantic status colors */
+    --status-success: 158 64% 42%;
+    --status-success-foreground: 0 0% 100%;
+    --status-success-bg: 158 64% 95%;
+    --status-success-border: 158 64% 82%;
+
+    --status-failure: 350 89% 60%;
+    --status-failure-foreground: 0 0% 100%;
+    --status-failure-bg: 350 89% 96%;
+    --status-failure-border: 350 89% 84%;
+
+    --status-neutral: 215 16% 47%;
+    --status-neutral-foreground: 0 0% 100%;
+    --status-neutral-bg: 215 16% 94%;
+    --status-neutral-border: 215 16% 85%;
+
+    /* Compact Dark Navy Header */
+    --navy-header: 222 47% 11%;
+    --navy-header-foreground: 210 40% 98%;
+    --navy-header-border: 217 33% 18%;
   }
 
   .dark {
@@ -48,21 +69,47 @@
     --muted-foreground: 215 20% 65%;
     --accent: 217 33% 14%;
     --accent-foreground: 210 40% 98%;
-    --destructive: 0 63% 31%;
+    --destructive: 0 63% 45%;
     --destructive-foreground: 210 40% 98%;
     --border: 217 33% 17%;
     --input: 217 33% 17%;
     --ring: 224 76% 48%;
+
+    --status-success: 158 64% 45%;
+    --status-success-foreground: 222 47% 7%;
+    --status-success-bg: 158 64% 12%;
+    --status-success-border: 158 64% 24%;
+
+    --status-failure: 350 89% 60%;
+    --status-failure-foreground: 0 0% 100%;
+    --status-failure-bg: 350 89% 14%;
+    --status-failure-border: 350 89% 26%;
+
+    --status-neutral: 215 20% 65%;
+    --status-neutral-foreground: 222 47% 7%;
+    --status-neutral-bg: 217 33% 14%;
+    --status-neutral-border: 217 33% 22%;
+
+    --navy-header: 224 71% 5%;
+    --navy-header-foreground: 210 40% 98%;
+    --navy-header-border: 217 33% 15%;
   }
 
   * {
     border-color: hsl(var(--border));
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    min-height: 100%;
+    min-height: 100dvh;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overscroll-behavior-y: none;
   }
 
   ::selection {
@@ -91,7 +138,25 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
+
+  --color-navy-header: hsl(var(--navy-header));
+  --color-navy-header-foreground: hsl(var(--navy-header-foreground));
+  --color-navy-header-border: hsl(var(--navy-header-border));
+
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
+}
+
+@utility min-h-dvh {
+  min-height: 100dvh;
+}
+
+@utility h-dvh {
+  height: 100dvh;
+}
+
+@utility touch-target {
+  min-height: 44px;
+  min-width: 44px;
 }

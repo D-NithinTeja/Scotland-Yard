@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { logout } from "@/app/(auth)/login/actions";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile } from "@/lib/auth/getProfile";
 import { AttemptRecorder } from "@/components/location/AttemptRecorder";
+import { OperatorHeader } from "@/components/location/OperatorHeader";
+import { OperatorRulesDrawer } from "@/components/location/OperatorRulesDrawer";
 import { LOCATION_NAMES } from "@/components/pavilion/LocationStatusGrid";
 import { getTeamDisplayName } from "@/lib/teams/teamName";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { ArrowLeft, LogOut } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { LocationCode } from "@/lib/teams/getTeamStatus";
 import type { Metadata } from "next";
@@ -45,20 +46,27 @@ export default async function GameAttemptPage({
 
   if (!stationCode) {
     return (
-      <main className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
-        <div className="max-w-xl mx-auto bg-white rounded-2xl shadow-xs border border-gray-200 p-8 text-center">
-          <h1 className="text-xl font-bold text-gray-900 mb-2">No Station Assigned</h1>
-          <p className="text-sm text-gray-500 mb-4">
-            You must have an assigned station to record game attempts.
-          </p>
-          <Link
-            href="/location"
-            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs"
-          >
-            Back to Home
-          </Link>
-        </div>
-      </main>
+      <div className="min-h-dvh flex flex-col bg-background text-foreground">
+        <OperatorHeader
+          stationCode={null}
+          stationName={null}
+          operatorRole={profile.role}
+        />
+        <main className="flex-1 flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-card rounded-2xl shadow-xs border border-border p-6 text-center space-y-4">
+            <h1 className="text-xl font-bold text-foreground">No Station Assigned</h1>
+            <p className="text-xs text-muted-foreground">
+              You must have an assigned station to record game attempts.
+            </p>
+            <Link
+              href="/location"
+              className={cn(buttonVariants({ variant: "outline", size: "sm" }), "text-xs")}
+            >
+              Back to Station Portal
+            </Link>
+          </div>
+        </main>
+      </div>
     );
   }
 
@@ -127,38 +135,33 @@ export default async function GameAttemptPage({
   }
 
   const initialAttemptNumber = Math.min(3, effectivePriorCount + 1);
-
   const stationName = LOCATION_NAMES[stationCode] || stationCode;
-
   const teamName = getTeamDisplayName(team);
 
   return (
-    <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8 text-foreground">
-      <div className="max-w-2xl mx-auto space-y-6">
-        {/* Navigation Bar */}
-        <div className="flex items-center justify-between pb-2 border-b border-border">
+    <div className="min-h-dvh flex flex-col justify-between bg-background text-foreground">
+      {/* Compact Dark Navy Header */}
+      <OperatorHeader
+        stationCode={stationCode}
+        stationName={stationName}
+        operatorRole={profile.role}
+      />
+
+      {/* Main Attempt Recorder Container */}
+      <main className="flex-1 max-w-md w-full mx-auto p-4 sm:p-6 space-y-4">
+        <div className="flex items-center justify-between pb-1">
           <Link
             href={`/location/team/${encodeURIComponent(decodedTeamId)}`}
-            className={cn(buttonVariants({ variant: "outline", size: "sm" }), "text-xs")}
+            className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-9 text-xs gap-1")}
           >
-            <ArrowLeft className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
-            <span>Cancel & Back to Check-In</span>
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Back to Check-In</span>
           </Link>
-
-          <form action={logout}>
-            <Button
-              type="submit"
-              variant="ghost"
-              size="sm"
-              className="text-xs text-muted-foreground hover:text-foreground h-8"
-            >
-              <LogOut className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
-              Sign out
-            </Button>
-          </form>
+          <span className="text-2xs font-mono font-bold text-muted-foreground">
+            Station {stationCode}
+          </span>
         </div>
 
-        {/* Attempt Recorder Container */}
         <AttemptRecorder
           teamId={decodedTeamId}
           teamName={teamName}
@@ -168,7 +171,10 @@ export default async function GameAttemptPage({
           initialAttemptNumber={initialAttemptNumber}
           isRemedial={isRemedial}
         />
-      </div>
-    </main>
+      </main>
+
+      {/* Fixed/Sticky Bottom Rules */}
+      <OperatorRulesDrawer />
+    </div>
   );
 }
