@@ -94,11 +94,11 @@ export function useDashboardRealtime(
   initialStats: DashboardStats,
   options: UseDashboardRealtimeOptions = {}
 ): UseDashboardRealtimeResult {
-  const { pollingIntervalMs = 10000, enabled = true } = options;
+  const { pollingIntervalMs = 0, enabled = false } = options;
 
   const [stats, setStats] = useState<DashboardStats>(initialStats);
-  const [isLive, setIsLive] = useState(false);
-  const isLiveRef = useRef(false);
+  const [isLive, setIsLive] = useState(enabled);
+  const isLiveRef = useRef(enabled);
   const [lastUpdated, setLastUpdated] = useState<string>(
     initialStats.generated_at_ist || toIST(new Date())
   );
@@ -176,12 +176,15 @@ export function useDashboardRealtime(
       setIsLive(false);
     }
 
-    // Graceful fallback: Polling interval if Realtime is not active
-    const pollingInterval = setInterval(() => {
-      if (!isLiveRef.current) {
-        fetchDashboard();
-      }
-    }, pollingIntervalMs);
+    // Graceful fallback: Polling interval if Realtime is not active and polling requested
+    let pollingInterval: NodeJS.Timeout | null = null;
+    if (pollingIntervalMs > 0) {
+      pollingInterval = setInterval(() => {
+        if (!isLiveRef.current) {
+          fetchDashboard();
+        }
+      }, pollingIntervalMs);
+    }
 
     // Cleanup on unmount (prevent memory leaks)
     return () => {
@@ -189,7 +192,9 @@ export function useDashboardRealtime(
       if (debounceTimerRef.current) {
         clearTimeout(debounceTimerRef.current);
       }
-      clearInterval(pollingInterval);
+      if (pollingInterval) {
+        clearInterval(pollingInterval);
+      }
       if (sub) {
         sub.unsubscribe();
       }

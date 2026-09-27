@@ -1,3 +1,5 @@
+import { cache } from "react";
+
 /**
  * Team status computation and lookup helpers — Scotland Yard Operations Application
  *
@@ -237,8 +239,9 @@ export function computeTeamStatus(
 
 /**
  * Server-side helper to fetch team status using Supabase client.
+ * Memoized per-request using React cache() to deduplicate metadata & page rendering calls.
  */
-export async function fetchTeamStatus(
+export const fetchTeamStatus = cache(async function fetchTeamStatus(
   supabase: any,
   teamId: string
 ): Promise<{ data: TeamStatusResult | null; error?: string; notFound?: boolean }> {
@@ -296,5 +299,5 @@ export async function fetchTeamStatus(
   );
 
   return { data: result };
-}
+});
 

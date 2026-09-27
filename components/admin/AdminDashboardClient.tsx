@@ -29,7 +29,7 @@ export function AdminDashboardClient({ initialStats }: AdminDashboardClientProps
               Event Command Center
             </h1>
             <Badge
-              variant={isLive ? "success" : "secondary"}
+              variant={isLive ? "success" : "outline"}
               data-testid="realtime-status-badge"
               className="gap-1.5"
             >
@@ -37,10 +37,10 @@ export function AdminDashboardClient({ initialStats }: AdminDashboardClientProps
                 aria-hidden="true"
                 className={cn(
                   "h-1.5 w-1.5 rounded-full",
-                  isLive ? "bg-emerald-500 animate-pulse motion-reduce:animate-none" : "bg-primary"
+                  isLive ? "bg-emerald-500 animate-pulse motion-reduce:animate-none" : "bg-muted-foreground"
                 )}
               />
-              <span>{isLive ? "Live Realtime" : "Auto-polling (10s)"}</span>
+              <span>{isLive ? "Live Realtime" : "On-Demand Mode"}</span>
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-1 flex flex-wrap items-center gap-2">

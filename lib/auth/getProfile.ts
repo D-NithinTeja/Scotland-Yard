@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 
 export type UserRole =
@@ -14,7 +15,7 @@ export interface UserProfile {
 
 /**
  * Server-side helper that retrieves the profile for the current authenticated session.
- * Returns the authenticated user's role and station assignment, or null if unauthenticated.
+ * Memoized per-request using React cache() to avoid duplicate auth/profile lookups.
  *
  * Requirements satisfied:
  *   - FR-001: All users must authenticate before accessing any feature
@@ -22,7 +23,7 @@ export interface UserProfile {
  *   - FR-005: Each Location Operator assigned to exactly one station
  *   - FR-009: Authorization enforced at DB/server layer
  */
-export async function getProfile(): Promise<UserProfile | null> {
+export const getProfile = cache(async function getProfile(): Promise<UserProfile | null> {
   const supabase = await createClient();
 
   const {
@@ -50,4 +51,4 @@ export async function getProfile(): Promise<UserProfile | null> {
     role: profile.role as UserRole,
     assigned_station: profile.assigned_station,
   };
-}
+});
