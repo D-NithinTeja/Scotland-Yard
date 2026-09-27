@@ -65,7 +65,7 @@ SUPABASE_SERVICE_ROLE_KEY=<your-service-role-secret-key>
 You have two simple options to initialize or reset your database:
 
 #### Option A: 1-Click Master SQL Script (Recommended)
-Open the **Supabase Dashboard > SQL Editor**, paste the entire contents of [`supabase/reset_and_seed.sql`](file:///c:/Users/Nithin%20Teja/repo/Scotland-Yard/supabase/reset_and_seed.sql), and click **Run**.
+Open the **Supabase Dashboard > SQL Editor**, paste the entire contents of `supabase/reset_and_seed.sql`, and click **Run**.
 
 This will automatically:
 - Drop any existing tables/views/functions in clean order.
@@ -95,13 +95,13 @@ We provide a pre-generated test dataset containing **50 teams** equally distribu
 - **`DARK` Route (16 teams)**: `D001` .. `D016`
 
 Files available in repository:
-- [`sample_teams_50.csv`](file:///c:/Users/Nithin%20Teja/repo/Scotland-Yard/sample_teams_50.csv)
-- [`public/sample_teams_50.csv`](file:///c:/Users/Nithin%20Teja/repo/Scotland-Yard/public/sample_teams_50.csv)
+- `sample_teams_50.csv`
+- `public/sample_teams_50.csv`
 
 **How to Import via Admin Panel:**
 1. Log in as Super Admin (`http://localhost:3000/login`).
 2. Go to **Team Management** (`/admin/teams`).
-3. Click **Import CSV** and select [`sample_teams_50.csv`](file:///c:/Users/Nithin%20Teja/repo/Scotland-Yard/sample_teams_50.csv).
+3. Click **Import CSV** and select `sample_teams_50.csv`.
 4. Click **Upload & Import Teams**. All 50 teams will be validated and imported atomically.
 
 ---
@@ -492,7 +492,7 @@ Execute these 9 scenarios to verify every edge case, UI state, operator action, 
 Run the complete automated test suite to ensure 100% test passing and structural integrity:
 
 ```powershell
-# Run full Vitest suite (44 test files, 474+ unit and integration tests)
+# Run full Vitest suite (45 test files, 485 unit and integration tests)
 npm test
 
 # Run TypeScript type check
