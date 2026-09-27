@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { TeamForm } from "@/components/admin/TeamForm";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -36,19 +36,15 @@ export default async function EditTeamPage({ params }: EditTeamPageProps) {
   if (!team) {
     // If not found in live DB
     return (
-      <main className="min-h-screen bg-gray-50 p-6">
+      <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8 text-foreground">
         <div className="max-w-3xl mx-auto space-y-6">
-          <div>
-            <Link
-              href="/admin/teams"
-              className="text-sm font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 mb-2"
-            >
-              ← Back to Teams List
-            </Link>
-            <h1 className="text-2xl font-bold text-gray-900">Team Not Found</h1>
-          </div>
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 text-center text-gray-500">
-            Could not find team with ID <strong className="text-gray-900">{decodedTeamId}</strong>.
+          <AdminPageHeader
+            title="Team Not Found"
+            backHref="/admin/teams"
+            backLabel="Back to Teams List"
+          />
+          <div className="bg-card rounded-2xl shadow-xs border border-border p-8 text-center text-muted-foreground">
+            Could not find team with ID <strong className="text-foreground">{decodedTeamId}</strong>.
           </div>
         </div>
       </main>
@@ -56,22 +52,15 @@ export default async function EditTeamPage({ params }: EditTeamPageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 p-6">
+    <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8 text-foreground">
       <div className="max-w-3xl mx-auto space-y-6">
-        <div>
-          <Link
-            href="/admin/teams"
-            className="text-sm font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 mb-2"
-          >
-            ← Back to Teams List
-          </Link>
-          <h1 className="text-2xl font-bold text-gray-900">
-            Edit Team {team.team_id}
-          </h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Update participant names or roll numbers. Team ID and route are permanent.
-          </p>
-        </div>
+        <AdminPageHeader
+          title={`Edit Team ${team.team_id}`}
+          description="Update participant names or roll numbers. Team ID and route are permanent."
+          backHref="/admin/teams"
+          backLabel="Back to Teams List"
+          badge={`Route ${team.route}`}
+        />
 
         <TeamForm
           mode="edit"

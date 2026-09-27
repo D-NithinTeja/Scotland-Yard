@@ -3,6 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { toIST } from "@/lib/utils/time";
 import { EventTimeline, type TimelineEvent } from "@/components/admin/EventTimeline";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
+import { Button } from "@/components/ui/button";
+import { Sliders, Building2 } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -57,39 +60,27 @@ export default async function TeamHistoryPage({ params }: TeamHistoryPageProps) 
   }
 
   return (
-    <main className="min-h-screen bg-gray-50/60 p-4 md:p-8">
+    <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8 text-foreground">
       <div className="max-w-5xl mx-auto space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <Link
-              href="/admin/teams"
-              className="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 mb-2"
-            >
-              ← Back to Teams List
+        <AdminPageHeader
+          title={`Event History Timeline — Team ${decodedTeamId}`}
+          description="Immutable chronological record of game attempts, stage transitions, completions, and manual corrections."
+          backHref="/admin/teams"
+          backLabel="Back to Teams List"
+        >
+          <Button asChild size="sm" className="gap-1.5 text-xs font-semibold bg-purple-600 hover:bg-purple-700 text-white">
+            <Link href={`/admin/overrides?team_id=${decodedTeamId}`}>
+              <Sliders className="h-3.5 w-3.5" />
+              Apply State Override
             </Link>
-            <h1 className="text-2xl font-extrabold text-gray-900 tracking-tight">
-              Event History Timeline — Team {decodedTeamId}
-            </h1>
-            <p className="text-xs text-gray-500 mt-1">
-              Immutable chronological record of game attempts, stage transitions, completions, and manual corrections.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Link
-              href={`/admin/overrides?team_id=${decodedTeamId}`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-2xs transition-colors"
-            >
-              <span>⚙</span> Apply State Override
-            </Link>
-            <Link
-              href={`/pavilion/team/${decodedTeamId}`}
-              className="inline-flex items-center px-3.5 py-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 font-semibold text-xs shadow-2xs transition-colors"
-            >
+          </Button>
+          <Button asChild variant="outline" size="sm" className="gap-1.5 text-xs font-medium">
+            <Link href={`/pavilion/team/${decodedTeamId}`}>
+              <Building2 className="h-3.5 w-3.5" />
               Pavilion Overview
             </Link>
-          </div>
-        </div>
+          </Button>
+        </AdminPageHeader>
 
         <EventTimeline events={events} teamId={decodedTeamId} />
       </div>

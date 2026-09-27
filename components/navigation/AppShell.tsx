@@ -4,7 +4,8 @@ import { useState, useCallback } from "react";
 import { AppSidebar } from "./AppSidebar";
 import { MobileMenuDrawer } from "./MobileMenuDrawer";
 import { OperatorRulesDrawer } from "@/components/location/OperatorRulesDrawer";
-import { Shield, Menu } from "lucide-react";
+import { Shield, Menu, LogOut } from "lucide-react";
+import { logout } from "@/app/(auth)/login/actions";
 import { Badge } from "@/components/ui/badge";
 import type { LocationCode } from "@/lib/teams/getTeamStatus";
 
@@ -45,7 +46,7 @@ export function AppShell({
 
       {/* 2. Main Workspace Body */}
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        {/* Mobile Top Header with Left Hamburger Menu Trigger */}
+        {/* Mobile Top Header with Left Hamburger Menu Trigger & Direct Sign Out */}
         <header className="md:hidden flex items-center justify-between px-3.5 py-2.5 bg-[#0B132B] text-slate-100 border-b border-[#1E293B] shadow-xs select-none sticky top-0 z-40">
           <div className="flex items-center gap-2.5 min-w-0">
             {/* Left Menu Trigger Button */}
@@ -85,6 +86,18 @@ export function AppShell({
                 {assignedStation}
               </Badge>
             )}
+
+            <form action={logout}>
+              <button
+                type="submit"
+                title="Sign out"
+                aria-label="Sign out"
+                className="h-8 px-2 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer border border-[#1E293B] bg-[#141B2B] text-2xs gap-1 font-medium"
+              >
+                <LogOut className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                <span className="hidden xs:inline">Sign out</span>
+              </button>
+            </form>
           </div>
         </header>
 

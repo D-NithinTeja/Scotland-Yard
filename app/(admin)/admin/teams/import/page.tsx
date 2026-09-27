@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { CsvImport } from "@/components/admin/CsvImport";
 import type { Metadata } from "next";
 
@@ -8,20 +8,14 @@ export const metadata: Metadata = {
 
 export default function ImportTeamsPage() {
   return (
-    <main className="min-h-screen bg-gray-50 p-6">
+    <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8 text-foreground">
       <div className="max-w-4xl mx-auto space-y-6">
-        <div>
-          <Link
-            href="/admin/teams"
-            className="text-sm font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 mb-2"
-          >
-            ← Back to Teams List
-          </Link>
-          <h1 className="text-2xl font-bold text-gray-900">Import Teams from CSV</h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Upload CSV files for bulk participant provisioning before the event commences.
-          </p>
-        </div>
+        <AdminPageHeader
+          title="Import Teams from CSV"
+          description="Upload CSV files for bulk participant provisioning before the event commences."
+          backHref="/admin/teams"
+          backLabel="Back to Teams List"
+        />
 
         <CsvImport />
       </div>

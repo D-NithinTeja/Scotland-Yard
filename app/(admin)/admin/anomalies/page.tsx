@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { toIST } from "@/lib/utils/time";
 import { AnomalyFlagList, type AnomalyFlagItem } from "@/components/admin/AnomalyFlagList";
-import { ArrowLeft } from "lucide-react";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -50,23 +49,15 @@ export default async function AdminAnomaliesPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8">
+    <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8 text-foreground">
       <div className="max-w-6xl mx-auto space-y-6">
-        <div>
-          <Link
-            href="/admin"
-            className="text-xs font-medium text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 mb-2"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Admin Dashboard
-          </Link>
-          <h1 className="text-xl font-bold tracking-tight">
-            Anomaly Detection &amp; Review
-          </h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Automated event rule monitoring. Flags notify operators for verification without auto-disqualifying teams.
-          </p>
-        </div>
+        {/* Navigation & Header with Sign Out */}
+        <AdminPageHeader
+          title="Anomaly Detection & Review"
+          description="Automated event rule monitoring. Flags notify operators for verification without auto-disqualifying teams."
+          backHref="/admin/dashboard"
+          backLabel="Back to Admin Dashboard"
+        />
 
         <AnomalyFlagList initialFlags={flags} />
       </div>

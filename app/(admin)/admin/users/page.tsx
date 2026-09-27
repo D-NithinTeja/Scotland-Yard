@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { UserManagementClient } from "./UserManagementClient";
 import type { ProvisionedUser } from "@/components/admin/UserList";
-import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -65,24 +64,15 @@ export default async function UsersAdminPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8">
+    <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8 text-foreground">
       <div className="max-w-4xl mx-auto space-y-6">
-        {/* Navigation & Header */}
-        <div>
-          <Link
-            href="/admin/dashboard"
-            className="text-xs font-medium text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 mb-2"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Admin Dashboard
-          </Link>
-          <h1 className="text-xl font-bold tracking-tight">
-            Volunteer &amp; Staff Provisioning
-          </h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Create individual staff accounts with role-based access control.
-          </p>
-        </div>
+        {/* Navigation & Header with Sign Out */}
+        <AdminPageHeader
+          title="Volunteer & Staff Provisioning"
+          description="Create individual staff accounts with role-based access control and live status."
+          backHref="/admin/dashboard"
+          backLabel="Back to Admin Dashboard"
+        />
 
         <UserManagementClient
           initialUsers={initialUsers}

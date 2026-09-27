@@ -443,20 +443,34 @@ export function LocationOperatorStation({
                   )}
                 </div>
 
-                {team?.route && (
-                  <div className="flex flex-col items-end gap-1">
-                    <span className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Route
-                    </span>
-                    <span
-                      className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold border ${getRouteBadgeClass(
-                        team.route
-                      )}`}
-                    >
-                      {team.route}
-                    </span>
-                  </div>
-                )}
+                <div className="flex items-center gap-2">
+                  {team?.route && (
+                    <div className="flex flex-col items-end gap-1">
+                      <span className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
+                        Route
+                      </span>
+                      <span
+                        className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold border ${getRouteBadgeClass(
+                          team.route
+                        )}`}
+                      >
+                        {team.route}
+                      </span>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={handleResetStation}
+                    disabled={isSubmitting || isUndoing}
+                    title="Change team / Go back"
+                    aria-label="Change team"
+                    className="h-8 px-2.5 rounded-lg border border-border bg-muted/60 hover:bg-muted hover:text-foreground text-xs font-semibold text-muted-foreground inline-flex items-center gap-1 cursor-pointer transition-colors"
+                  >
+                    <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                    <span className="hidden sm:inline">Change</span>
+                  </button>
+                </div>
               </div>
 
               {/* 3-Member Participant List */}
@@ -587,7 +601,6 @@ export function LocationOperatorStation({
                     ) : (
                       <>
                         <span className="text-xl leading-none font-black">✓ PASS</span>
-                        {/* <span className="text-2xs font-normal opacity-90">Challenge Passed</span> */}
                       </>
                     )}
                   </button>
@@ -613,10 +626,24 @@ export function LocationOperatorStation({
                     ) : (
                       <>
                         <span className="text-xl leading-none font-black">✗ FAIL</span>
-                        {/* <span className="text-2xs font-normal opacity-90">Challenge Failed</span> */}
                       </>
                     )}
                   </button>
+                </div>
+
+                {/* Cancel & Go Back option */}
+                <div className="pt-2 flex justify-center">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    disabled={isSubmitting || isUndoing}
+                    onClick={handleResetStation}
+                    className="h-9 px-4 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/80 cursor-pointer gap-1.5"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Cancel &amp; Check Another Team</span>
+                  </Button>
                 </div>
               </div>
             )}

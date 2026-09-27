@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { OverrideForm } from "@/components/admin/OverrideForm";
 import type { Metadata } from "next";
 
@@ -14,22 +14,16 @@ export default async function AdminOverridesPage({ searchParams }: OverridesPage
   const { team_id } = await searchParams;
 
   return (
-    <main className="min-h-screen bg-gray-50/60 p-4 md:p-8">
+    <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8 text-foreground">
       <div className="max-w-4xl mx-auto space-y-6">
-        <div>
-          <Link
-            href="/admin"
-            className="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 mb-2"
-          >
-            ← Back to Admin Dashboard
-          </Link>
-          <h1 className="text-2xl font-extrabold text-gray-900 tracking-tight">
-            Administrative State Overrides
-          </h1>
-          <p className="text-xs text-gray-500 mt-1">
-            Super Admin emergency control panel. Every override requires written justification and appends an immutable audit record.
-          </p>
-        </div>
+        {/* Navigation & Header with Sign Out */}
+        <AdminPageHeader
+          title="Administrative State Overrides"
+          description="Super Admin emergency control panel. Every override requires written justification and appends an immutable audit record."
+          backHref="/admin/dashboard"
+          backLabel="Back to Admin Dashboard"
+          badge="EMERGENCY OVERRIDE"
+        />
 
         <OverrideForm initialTeamId={team_id || ""} />
       </div>

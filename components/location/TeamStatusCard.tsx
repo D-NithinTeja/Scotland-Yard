@@ -157,19 +157,32 @@ export function TeamStatusCard({ eligibility }: TeamStatusCardProps) {
                   </p>
                 </div>
 
-                {/* START GAME Button */}
+                {/* START GAME Button & Back Option */}
                 {isPlayable && (
-                  <Link
-                    href={`/location/team/${encodeURIComponent(team.team_id)}/game`}
-                    data-testid="start-game-button"
-                    className={cn(
-                      buttonVariants({ variant: "success", size: "lg" }),
-                      "w-full h-12 text-base font-bold tracking-wide justify-center shadow-xs"
-                    )}
-                  >
-                    <span>START GAME</span>
-                    <ArrowRight className="h-4 w-4 ml-1" aria-hidden="true" />
-                  </Link>
+                  <div className="space-y-2">
+                    <Link
+                      href={`/location/team/${encodeURIComponent(team.team_id)}/game`}
+                      data-testid="start-game-button"
+                      className={cn(
+                        buttonVariants({ variant: "success", size: "lg" }),
+                        "w-full h-12 text-base font-bold tracking-wide justify-center shadow-xs"
+                      )}
+                    >
+                      <span>START GAME</span>
+                      <ArrowRight className="h-4 w-4 ml-1" aria-hidden="true" />
+                    </Link>
+
+                    <Link
+                      href="/location"
+                      className={cn(
+                        buttonVariants({ variant: "ghost", size: "sm" }),
+                        "w-full text-xs font-semibold text-muted-foreground hover:text-foreground justify-center gap-1.5"
+                      )}
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Cancel &amp; Check Another Team</span>
+                    </Link>
+                  </div>
                 )}
               </div>
             )}

@@ -1,6 +1,7 @@
 "use client";
 
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, LogOut } from "lucide-react";
+import { logout } from "@/app/(auth)/login/actions";
 import { useDashboardRealtime } from "@/lib/realtime/useDashboardRealtime";
 import { DashboardMetrics } from "@/components/admin/DashboardMetrics";
 import { FinishOrderTable } from "@/components/admin/FinishOrderTable";
@@ -52,8 +53,8 @@ export function AdminDashboardClient({ initialStats }: AdminDashboardClientProps
           </p>
         </div>
 
-        {/* Manual Refresh Action */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Action Controls: Refresh & Sign Out */}
+        <div className="flex items-center gap-2.5 shrink-0">
           <Button
             type="button"
             aria-label="Refresh dashboard metrics"
@@ -69,6 +70,18 @@ export function AdminDashboardClient({ initialStats }: AdminDashboardClientProps
             />
             <span>{isRefreshing ? "Refreshing..." : "Refresh Live Data"}</span>
           </Button>
+
+          <form action={logout}>
+            <Button
+              type="submit"
+              variant="outline"
+              size="sm"
+              className="h-8 px-3 text-xs font-semibold gap-1.5 text-slate-700 dark:text-slate-200 border-border hover:bg-muted/80 cursor-pointer shadow-2xs"
+            >
+              <LogOut className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+              <span>Sign out</span>
+            </Button>
+          </form>
         </div>
       </div>
 

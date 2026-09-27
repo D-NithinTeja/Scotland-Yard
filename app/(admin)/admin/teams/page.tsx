@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { TeamTable, type TeamData } from "@/components/admin/TeamTable";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Upload, Plus } from "lucide-react";
+import { Upload, Plus } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -31,41 +32,28 @@ export default async function AdminTeamsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8">
+    <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8 text-foreground">
       <div className="max-w-6xl mx-auto space-y-6">
-        {/* Navigation & Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <Link
-              href="/admin"
-              className="text-xs font-medium text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 mb-2"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Back to Admin Dashboard
+        {/* Navigation & Header with Sign Out */}
+        <AdminPageHeader
+          title="Team Management"
+          description="View and manage all registered teams, track progress across stages, or add/import teams."
+          backHref="/admin/dashboard"
+          backLabel="Back to Admin Dashboard"
+        >
+          <Button asChild variant="outline" size="sm" className="gap-1.5 text-xs font-medium">
+            <Link href="/admin/teams/import">
+              <Upload className="h-3.5 w-3.5" />
+              Import CSV
             </Link>
-            <h1 className="text-xl font-bold tracking-tight">
-              Team Management
-            </h1>
-            <p className="text-xs text-muted-foreground mt-1">
-              View and manage all registered teams, track progress across stages, or add/import teams.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Button asChild variant="outline" size="sm" className="gap-1.5 text-xs font-medium">
-              <Link href="/admin/teams/import">
-                <Upload className="h-3.5 w-3.5" />
-                Import CSV
-              </Link>
-            </Button>
-            <Button asChild size="sm" className="gap-1.5 text-xs font-semibold">
-              <Link href="/admin/teams/new">
-                <Plus className="h-3.5 w-3.5" />
-                Add Team
-              </Link>
-            </Button>
-          </div>
-        </div>
+          </Button>
+          <Button asChild size="sm" className="gap-1.5 text-xs font-semibold">
+            <Link href="/admin/teams/new">
+              <Plus className="h-3.5 w-3.5" />
+              Add Team
+            </Link>
+          </Button>
+        </AdminPageHeader>
 
         {/* Team Table Component */}
         <TeamTable initialTeams={teams} />
