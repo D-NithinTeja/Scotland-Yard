@@ -194,16 +194,20 @@ describe("components/admin/AdminDashboardClient.tsx (Unit)", () => {
     generated_at_ist: "23/09/2026, 15:30:00",
   };
 
-  it("renders full dashboard layout with header and last updated text", () => {
+  it("renders full dashboard layout with header, on-demand mode, and last updated text", () => {
     const html = renderToStaticMarkup(
       <AdminDashboardClient initialStats={sampleStats} />
     );
 
     expect(html).toContain("Event Command Center");
+    expect(html).toContain("On-Demand Mode");
     expect(html).toContain('data-testid="last-updated-text"');
+    expect(html).toContain('aria-live="polite"');
     expect(html).toContain("Last updated: 23/09/2026, 15:30:00");
     expect(html).toContain('data-testid="refresh-dashboard-btn"');
     expect(html).toContain("Refresh Live Data");
+    // Redundant top-right sign out should NOT be present in dashboard client
+    expect(html).not.toContain("Sign out");
   });
 });
 

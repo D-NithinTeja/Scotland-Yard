@@ -295,6 +295,9 @@ describe("POST /api/admin/teams/import (Route Handler)", () => {
     expect(mockInsert).toHaveBeenCalledWith([
       {
         team_id: "W001",
+        team_name: null,
+        captain_phone: null,
+        captain_email: null,
         route: "WHITE",
         current_stage: 1,
         participant_1_name: "Alice",
@@ -306,6 +309,9 @@ describe("POST /api/admin/teams/import (Route Handler)", () => {
       },
       {
         team_id: "M002",
+        team_name: null,
+        captain_phone: null,
+        captain_email: null,
         route: "MILK",
         current_stage: 1,
         participant_1_name: "Diana",
@@ -317,6 +323,9 @@ describe("POST /api/admin/teams/import (Route Handler)", () => {
       },
       {
         team_id: "D003",
+        team_name: null,
+        captain_phone: null,
+        captain_email: null,
         route: "DARK",
         current_stage: 1,
         participant_1_name: "George",
@@ -325,6 +334,75 @@ describe("POST /api/admin/teams/import (Route Handler)", () => {
         participant_2_roll: "R8",
         participant_3_name: "Ian",
         participant_3_roll: "R9",
+      },
+    ]);
+  });
+
+  it("successfully parses and imports CSV with team_name, captain_phone, and captain_email", async () => {
+    mockGetUser.mockResolvedValueOnce({
+      data: { user: { id: "admin-uid" } },
+    });
+
+    const mockSelectExisting = vi.fn().mockReturnValue({
+      data: [],
+      error: null,
+    });
+    const mockInsert = vi.fn().mockReturnValue({
+      select: vi.fn().mockResolvedValue({
+        data: [{ team_id: "W001" }],
+        error: null,
+      }),
+    });
+
+    mockFrom.mockImplementation((table: string) => {
+      if (table === "user_profiles") {
+        return {
+          select: () => ({
+            eq: () => ({
+              single: async () => ({
+                data: { role: "super_admin" },
+                error: null,
+              }),
+            }),
+          }),
+        };
+      }
+      if (table === "teams") {
+        return {
+          select: () => ({
+            in: mockSelectExisting,
+          }),
+          insert: mockInsert,
+        };
+      }
+      return {};
+    });
+
+    const csv =
+      "team_id,team_name,captain_phone,captain_email,participant_1_name,participant_1_roll,participant_2_name,participant_2_roll,participant_3_name,participant_3_roll\n" +
+      "W001,The Sleuths,+91 98765 43210,captain@test.com,Alice,R1,Bob,R2,Charlie,R3\n";
+
+    const { POST } = await import("@/app/api/admin/teams/import/route");
+    const req = createJsonRequest("http://localhost:3000/api/admin/teams/import", {
+      csv,
+    });
+    const res = await POST(req);
+
+    expect(res.status).toBe(201);
+    expect(mockInsert).toHaveBeenCalledWith([
+      {
+        team_id: "W001",
+        team_name: "The Sleuths",
+        captain_phone: "+91 98765 43210",
+        captain_email: "captain@test.com",
+        route: "WHITE",
+        current_stage: 1,
+        participant_1_name: "Alice",
+        participant_1_roll: "R1",
+        participant_2_name: "Bob",
+        participant_2_roll: "R2",
+        participant_3_name: "Charlie",
+        participant_3_roll: "R3",
       },
     ]);
   });

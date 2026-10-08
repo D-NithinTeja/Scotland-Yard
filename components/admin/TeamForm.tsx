@@ -9,6 +9,9 @@ interface TeamFormProps {
   mode: "create" | "edit";
   initialData?: {
     team_id: string;
+    team_name?: string | null;
+    captain_phone?: string | null;
+    captain_email?: string | null;
     route: "WHITE" | "MILK" | "DARK";
     participant_1_name: string;
     participant_1_roll?: string | null;
@@ -24,6 +27,9 @@ export function TeamForm({ mode, initialData, onSuccess }: TeamFormProps) {
   const router = useRouter();
 
   const [teamId, setTeamId] = useState(initialData?.team_id || "");
+  const [teamName, setTeamName] = useState(initialData?.team_name || "");
+  const [captainPhone, setCaptainPhone] = useState(initialData?.captain_phone || "");
+  const [captainEmail, setCaptainEmail] = useState(initialData?.captain_email || "");
   const [p1Name, setP1Name] = useState(initialData?.participant_1_name || "");
   const [p1Roll, setP1Roll] = useState(initialData?.participant_1_roll || "");
   const [p2Name, setP2Name] = useState(initialData?.participant_2_name || "");
@@ -74,6 +80,9 @@ export function TeamForm({ mode, initialData, onSuccess }: TeamFormProps) {
         mode === "create"
           ? {
               team_id: teamId.trim().toUpperCase(),
+              team_name: teamName.trim() || null,
+              captain_phone: captainPhone.trim() || null,
+              captain_email: captainEmail.trim() || null,
               participant_1_name: p1Name.trim(),
               participant_1_roll: p1Roll.trim() || null,
               participant_2_name: p2Name.trim(),
@@ -82,6 +91,9 @@ export function TeamForm({ mode, initialData, onSuccess }: TeamFormProps) {
               participant_3_roll: p3Roll.trim() || null,
             }
           : {
+              team_name: teamName.trim() || null,
+              captain_phone: captainPhone.trim() || null,
+              captain_email: captainEmail.trim() || null,
               participant_1_name: p1Name.trim(),
               participant_1_roll: p1Roll.trim() || null,
               participant_2_name: p2Name.trim(),
@@ -248,6 +260,79 @@ export function TeamForm({ mode, initialData, onSuccess }: TeamFormProps) {
                   </span>
                 )}
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Team Name */}
+        <div className="p-4 rounded-xl border border-gray-200 space-y-3 bg-white">
+          <label
+            htmlFor="team-name-input"
+            className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1"
+          >
+            Team Name (Optional)
+          </label>
+          <input
+            id="team-name-input"
+            type="text"
+            disabled={loading}
+            value={teamName}
+            onChange={(e) => setTeamName(e.target.value)}
+            placeholder="e.g. Baker Street Irregulars"
+            className="w-full px-4 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          />
+          <p className="text-[11px] text-gray-500">
+            A friendly human-readable name shown on the dashboard and operator stations.
+          </p>
+        </div>
+
+        {/* Team Captain Contact (Super Admin Only) */}
+        <div className="p-4 rounded-xl border border-gray-200 space-y-3 bg-white">
+          <div className="flex items-center justify-between">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-purple-700">
+              Team Captain Contact (Admin Only)
+            </h3>
+            <span className="text-[11px] text-gray-400 font-medium">
+              Hidden from Station Operators
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="captain-phone-input"
+                className="block text-xs font-semibold text-gray-700 mb-1"
+              >
+                Captain Phone Number
+              </label>
+              <input
+                id="captain-phone-input"
+                type="tel"
+                inputMode="tel"
+                disabled={loading}
+                value={captainPhone}
+                onChange={(e) => setCaptainPhone(e.target.value)}
+                placeholder="e.g. +91 98765 43210"
+                className="w-full px-4 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono"
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="captain-email-input"
+                className="block text-xs font-semibold text-gray-700 mb-1"
+              >
+                Captain Email Address
+              </label>
+              <input
+                id="captain-email-input"
+                type="email"
+                inputMode="email"
+                spellCheck={false}
+                disabled={loading}
+                value={captainEmail}
+                onChange={(e) => setCaptainEmail(e.target.value)}
+                placeholder="e.g. captain@event.nitk.edu"
+                className="w-full px-4 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
             </div>
           </div>
         </div>

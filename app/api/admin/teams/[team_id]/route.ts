@@ -110,9 +110,35 @@ export async function PUT(
     );
   }
 
-  // Prepare updates — ONLY participant names and roll numbers can be updated.
-  // team_id, route, and current_stage are strictly ignored / immutable.
+  // Prepare updates — participant names, roll numbers, team_name, captain_phone, and captain_email can be updated.
+  // team_id, route, and current_stage are strictly immutable.
   const updates: Record<string, any> = {};
+
+  if (body.team_name !== undefined) {
+    updates.team_name = body.team_name ? String(body.team_name).trim() || null : null;
+  }
+
+  if (body.captain_phone !== undefined) {
+    const val = body.captain_phone ? String(body.captain_phone).trim() : null;
+    if (val && !/^[+]?[\d\s\-().]{7,25}$/.test(val)) {
+      return NextResponse.json(
+        { error: `Invalid captain_phone format: '${val}'` },
+        { status: 400 }
+      );
+    }
+    updates.captain_phone = val || null;
+  }
+
+  if (body.captain_email !== undefined) {
+    const val = body.captain_email ? String(body.captain_email).trim() : null;
+    if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      return NextResponse.json(
+        { error: `Invalid captain_email format: '${val}'` },
+        { status: 400 }
+      );
+    }
+    updates.captain_email = val || null;
+  }
 
   if (body.participant_1_name !== undefined) {
     const val = String(body.participant_1_name).trim();
@@ -167,7 +193,7 @@ export async function PUT(
 
   if (Object.keys(updates).length === 0) {
     return NextResponse.json(
-      { error: "No valid participant fields provided to update" },
+      { error: "No valid fields provided to update" },
       { status: 400 }
     );
   }

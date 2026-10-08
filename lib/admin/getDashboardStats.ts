@@ -3,6 +3,7 @@ import { toIST } from "@/lib/utils/time";
 export interface DashboardTeamFinish {
   rank: number;
   team_id: string;
+  team_name?: string | null;
   route: string;
   finished_at: string;
   finished_at_ist: string;
@@ -75,7 +76,7 @@ export async function getDashboardStats(supabase: any): Promise<DashboardStats> 
     // 1. All teams (used for total_teams, by_route, by_stage, finished_count, finish_order)
     supabase
       .from("teams")
-      .select("team_id, route, current_stage, finished_at")
+      .select("team_id, team_name, route, current_stage, finished_at")
       .order("finished_at", { ascending: true, nullsFirst: false }),
 
     // 2. Pending remedials (count distinct team_id)
@@ -169,6 +170,7 @@ export async function getDashboardStats(supabase: any): Promise<DashboardStats> 
   const finish_order: DashboardTeamFinish[] = finishedTeams.map((t, idx) => ({
     rank: idx + 1,
     team_id: t.team_id,
+    team_name: t.team_name || null,
     route: t.route,
     finished_at: t.finished_at,
     finished_at_ist: toIST(t.finished_at),

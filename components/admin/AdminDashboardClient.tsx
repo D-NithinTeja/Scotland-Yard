@@ -1,7 +1,6 @@
 "use client";
 
-import { RefreshCw, LogOut } from "lucide-react";
-import { logout } from "@/app/(auth)/login/actions";
+import { RefreshCw } from "lucide-react";
 import { useDashboardRealtime } from "@/lib/realtime/useDashboardRealtime";
 import { DashboardMetrics } from "@/components/admin/DashboardMetrics";
 import { FinishOrderTable } from "@/components/admin/FinishOrderTable";
@@ -47,13 +46,17 @@ export function AdminDashboardClient({ initialStats }: AdminDashboardClientProps
           <p className="text-xs text-muted-foreground mt-1 flex flex-wrap items-center gap-2">
             <span>Authoritative state machine across all 6 stations and 3 routes.</span>
             <span aria-hidden="true">•</span>
-            <span className="font-medium text-foreground tabular-nums" data-testid="last-updated-text">
+            <span
+              className="font-medium text-foreground tabular-nums"
+              data-testid="last-updated-text"
+              aria-live="polite"
+            >
               Last updated: {lastUpdated}
             </span>
           </p>
         </div>
 
-        {/* Action Controls: Refresh & Sign Out */}
+        {/* Action Controls: Refresh */}
         <div className="flex items-center gap-2.5 shrink-0">
           <Button
             type="button"
@@ -68,20 +71,8 @@ export function AdminDashboardClient({ initialStats }: AdminDashboardClientProps
               className={cn("h-3.5 w-3.5 mr-1.5", isRefreshing && "animate-spin motion-reduce:animate-none")}
               aria-hidden="true"
             />
-            <span>{isRefreshing ? "Refreshing..." : "Refresh Live Data"}</span>
+            <span>{isRefreshing ? "Refreshing…" : "Refresh Live Data"}</span>
           </Button>
-
-          <form action={logout}>
-            <Button
-              type="submit"
-              variant="outline"
-              size="sm"
-              className="h-8 px-3 text-xs font-semibold gap-1.5 text-slate-700 dark:text-slate-200 border-border hover:bg-muted/80 cursor-pointer shadow-2xs"
-            >
-              <LogOut className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-              <span>Sign out</span>
-            </Button>
-          </form>
         </div>
       </div>
 

@@ -7,12 +7,14 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Search, Edit3, CheckCircle2, Clock } from "lucide-react";
+import { Search, Edit3, CheckCircle2, Clock, Phone, Mail } from "lucide-react";
 import { getTeamDisplayName } from "@/lib/teams/teamName";
 
 export interface TeamData {
   team_id: string;
   team_name?: string | null;
+  captain_phone?: string | null;
+  captain_email?: string | null;
   route: "WHITE" | "MILK" | "DARK";
   current_stage: number;
   finished_at?: string | null;
@@ -44,6 +46,8 @@ export function TeamTable({ initialTeams }: TeamTableProps) {
         const query = searchTerm.toLowerCase();
         const matchesId = team.team_id.toLowerCase().includes(query);
         const matchesName = getTeamDisplayName(team).toLowerCase().includes(query);
+        const matchesPhone = Boolean(team.captain_phone && team.captain_phone.toLowerCase().includes(query));
+        const matchesEmail = Boolean(team.captain_email && team.captain_email.toLowerCase().includes(query));
         const matchesP1 = team.participant_1_name.toLowerCase().includes(query) ||
           (team.participant_1_roll && team.participant_1_roll.toLowerCase().includes(query));
         const matchesP2 = team.participant_2_name.toLowerCase().includes(query) ||
@@ -51,7 +55,7 @@ export function TeamTable({ initialTeams }: TeamTableProps) {
         const matchesP3 = team.participant_3_name.toLowerCase().includes(query) ||
           (team.participant_3_roll && team.participant_3_roll.toLowerCase().includes(query));
 
-        return matchesId || matchesName || matchesP1 || matchesP2 || matchesP3;
+        return matchesId || matchesName || matchesPhone || matchesEmail || matchesP1 || matchesP2 || matchesP3;
       }
       return true;
     });
@@ -223,6 +227,30 @@ export function TeamTable({ initialTeams }: TeamTableProps) {
                           <span className="text-muted-foreground ml-1">({team.participant_3_roll})</span>
                         )}
                       </div>
+                      {(team.captain_phone || team.captain_email) && (
+                        <div className="pt-1 flex flex-wrap gap-2 text-[11px] border-t border-border/40 mt-1">
+                          {team.captain_phone && (
+                            <a
+                              href={`tel:${team.captain_phone}`}
+                              className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 dark:text-blue-400 hover:underline font-mono"
+                              title="Call Captain"
+                            >
+                              <Phone className="h-3 w-3" />
+                              {team.captain_phone}
+                            </a>
+                          )}
+                          {team.captain_email && (
+                            <a
+                              href={`mailto:${team.captain_email}`}
+                              className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground hover:underline"
+                              title="Email Captain"
+                            >
+                              <Mail className="h-3 w-3" />
+                              {team.captain_email}
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </td>
                     <td className="py-3.5 px-4 text-xs">
                       {team.finished_at ? (

@@ -139,7 +139,7 @@ export function OperatorRulesDrawer({
                 <div>
                   <p className="font-semibold text-foreground">Attempt Limit</p>
                   <p className="text-muted-foreground mt-0.5 leading-relaxed">
-                    Each team is permitted a maximum of 3 attempts per station visit before triggering remedial routing.
+                    Each team is permitted a maximum of 3 attempts per station visit before returning to the queue.
                   </p>
                 </div>
               </div>

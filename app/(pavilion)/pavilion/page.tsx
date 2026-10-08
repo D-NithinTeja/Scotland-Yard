@@ -42,7 +42,7 @@ export default function PavilionPage() {
             <CardTitle className="text-base font-bold">Fast Team Lookup</CardTitle>
           </div>
           <CardDescription className="text-xs text-muted-foreground">
-            Enter team ID to inspect station completions, resolve remedial tasks, or authorize stage release.
+            Enter team ID to inspect station completions or authorize stage release.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -82,14 +82,14 @@ export default function PavilionPage() {
             </p>
           </div>
 
-          {/* Rule 3: Remedial Requirements */}
+          {/* Rule 3: Card Replacement */}
           <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 space-y-1.5">
             <div className="flex items-center gap-2 text-xs font-bold text-foreground">
               <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0" aria-hidden="true" />
-              <span>3. Remedial Task Resolution</span>
+              <span>3. Card &amp; Clue Replacement</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Teams with <strong className="text-amber-600 dark:text-amber-400">REMEDIAL PENDING</strong> must complete their remedial station before advancing to the next stage.
+              If physical cards or clue sheets are lost or damaged, issue replacements with official audit logging.
             </p>
           </div>
 

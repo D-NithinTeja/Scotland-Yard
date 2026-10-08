@@ -1,5 +1,8 @@
 export interface TeamInput {
   team_id?: string;
+  team_name?: string | null;
+  captain_phone?: string | null;
+  captain_email?: string | null;
   participant_1_name?: string;
   participant_1_roll?: string | null;
   participant_2_name?: string;
@@ -10,6 +13,9 @@ export interface TeamInput {
 
 export interface ValidatedTeam {
   team_id: string;
+  team_name: string | null;
+  captain_phone: string | null;
+  captain_email: string | null;
   route: "WHITE" | "MILK" | "DARK";
   current_stage: number;
   participant_1_name: string;
@@ -87,6 +93,16 @@ export function validateTeam(input: TeamInput): TeamValidationResult {
     errors.push("participant_3_name is required");
   }
 
+  const rawEmail = input.captain_email?.trim() || "";
+  if (rawEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail)) {
+    errors.push(`Invalid captain_email format: '${rawEmail}'.`);
+  }
+
+  const rawPhone = input.captain_phone?.trim() || "";
+  if (rawPhone && !/^[+]?[\d\s\-().]{7,25}$/.test(rawPhone)) {
+    errors.push(`Invalid captain_phone format: '${rawPhone}'.`);
+  }
+
   if (errors.length > 0 || !route) {
     return {
       valid: false,
@@ -99,6 +115,9 @@ export function validateTeam(input: TeamInput): TeamValidationResult {
     errors: [],
     team: {
       team_id: rawTeamId,
+      team_name: input.team_name?.trim() || null,
+      captain_phone: rawPhone || null,
+      captain_email: rawEmail || null,
       route,
       current_stage: 1,
       participant_1_name: p1Name,

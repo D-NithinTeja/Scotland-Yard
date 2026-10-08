@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
   let query = supabase
     .from("teams")
     .select(
-      "team_id, route, current_stage, finished_at, participant_1_name, participant_1_roll, participant_2_name, participant_2_roll, participant_3_name, participant_3_roll, created_at, updated_at"
+      "team_id, team_name, captain_phone, captain_email, route, current_stage, finished_at, participant_1_name, participant_1_roll, participant_2_name, participant_2_roll, participant_3_name, participant_3_roll, created_at, updated_at"
     )
     .order("team_id", { ascending: true });
 
@@ -141,6 +141,9 @@ export async function POST(request: NextRequest) {
     .from("teams")
     .insert({
       team_id: teamData.team_id,
+      team_name: teamData.team_name,
+      captain_phone: teamData.captain_phone,
+      captain_email: teamData.captain_email,
       route: teamData.route,
       current_stage: 1,
       participant_1_name: teamData.participant_1_name,

@@ -76,6 +76,11 @@ export function PavilionTeamStatus({
                 {team.team_id}
               </span>
               <div>
+                {team.team_name && (
+                  <h2 className="text-base font-bold text-foreground leading-tight mb-0.5">
+                    {team.team_name}
+                  </h2>
+                )}
                 <div className="flex items-center gap-2">
                   <span className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Route:

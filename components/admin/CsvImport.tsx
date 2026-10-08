@@ -10,10 +10,10 @@ interface CsvRowError {
 }
 
 const CSV_TEMPLATE =
-  `team_id,participant_1_name,participant_1_roll,participant_2_name,participant_2_roll,participant_3_name,participant_3_roll\n` +
-  `W001,Alice Smith,211CS101,Bob Jones,211CS102,Charlie Brown,211CS103\n` +
-  `M002,Diana Prince,,Edward Norton,211EC105,Fiona Gallagher,\n` +
-  `D003,George Clark,211ME107,Hannah Abbott,,Ian Wright,211EE109\n`;
+  `team_id,team_name,captain_phone,captain_email,participant_1_name,participant_1_roll,participant_2_name,participant_2_roll,participant_3_name,participant_3_roll\n` +
+  `W001,Baker Street Irregulars,+91 98765 01001,alice@event.nitk.edu,Alice Smith,211CS101,Bob Jones,211CS102,Charlie Brown,211CS103\n` +
+  `M002,The Sleuths,+91 98765 01002,diana@event.nitk.edu,Diana Prince,,Edward Norton,211EC105,Fiona Gallagher,\n` +
+  `D003,Midnight Enigma,+91 98765 01003,george@event.nitk.edu,George Clark,211ME107,Hannah Abbott,,Ian Wright,211EE109\n`;
 
 export function CsvImport() {
   const [file, setFile] = useState<File | null>(null);
@@ -115,8 +115,11 @@ export function CsvImport() {
           <li>
             Header columns:{" "}
             <code className="bg-blue-100/70 px-1 py-0.5 rounded font-mono">
-              team_id, participant_1_name, participant_1_roll, participant_2_name, participant_2_roll, participant_3_name, participant_3_roll
+              team_id, team_name, captain_phone, captain_email, participant_1_name, participant_1_roll, participant_2_name, participant_2_roll, participant_3_name, participant_3_roll
             </code>
+          </li>
+          <li>
+            <strong>Team Name, Captain Phone &amp; Email:</strong> Optional fields for human-readable dashboard displays and direct Super Admin contact.
           </li>
           <li>
             Team ID format: <code className="font-mono font-bold">^[WMD][0-9]&#123;3&#125;$</code> (e.g. W001, M015, D120).

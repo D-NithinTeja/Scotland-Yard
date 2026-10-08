@@ -38,3 +38,6 @@ next-env.d.ts
 .codex/
 .cursor/
 .impeccable/
+
+# supabase temp
+supabase/.temp/

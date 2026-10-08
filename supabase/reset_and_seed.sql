@@ -109,6 +109,8 @@ CREATE TABLE teams (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     team_id TEXT NOT NULL,
     team_name TEXT,
+    captain_phone TEXT,
+    captain_email TEXT,
     route TEXT NOT NULL,
     current_stage INT NOT NULL DEFAULT 1,
     finished_at TIMESTAMPTZ,

@@ -20,7 +20,7 @@ export default async function AdminTeamsPage() {
     const { data } = await supabase
       .from("teams")
       .select(
-        "team_id, route, current_stage, finished_at, participant_1_name, participant_1_roll, participant_2_name, participant_2_roll, participant_3_name, participant_3_roll, created_at"
+        "team_id, team_name, captain_phone, captain_email, route, current_stage, finished_at, participant_1_name, participant_1_roll, participant_2_name, participant_2_roll, participant_3_name, participant_3_roll, created_at"
       )
       .order("team_id", { ascending: true });
 

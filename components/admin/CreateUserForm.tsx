@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { UserPlus, AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+import { UserPlus, AlertCircle, CheckCircle2, Loader2, Eye, EyeOff } from "lucide-react";
 
 interface CreateUserFormProps {
   stations?: { code: string; name: string }[];
@@ -27,6 +27,7 @@ export function CreateUserForm({
 }: CreateUserFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState("location_operator");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -58,6 +59,7 @@ export function CreateUserForm({
       setSuccess(`Account for ${email} created successfully!`);
       setEmail("");
       setPassword("");
+      setShowPassword(false);
       if (onUserCreated) {
         onUserCreated();
       }
@@ -116,17 +118,36 @@ export function CreateUserForm({
             <Label htmlFor="create-password" className="text-xs font-medium">
               Temporary password
             </Label>
-            <Input
-              id="create-password"
-              type="password"
-              required
-              minLength={6}
-              disabled={loading}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Minimum 6 characters"
-              className="h-9 text-xs"
-            />
+            <div className="relative">
+              <Input
+                id="create-password"
+                name="temporary_password"
+                type={showPassword ? "text" : "password"}
+                required
+                minLength={6}
+                disabled={loading}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Minimum 6 characters…"
+                spellCheck={false}
+                autoComplete="new-password"
+                className="h-9 text-xs pr-9"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                disabled={loading}
+                className="absolute right-1 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground h-7 w-7 flex items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer transition-colors disabled:opacity-50"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+              >
+                {showPassword ? (
+                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
 
           <div className="space-y-1.5">
@@ -161,7 +182,7 @@ export function CreateUserForm({
               {loading ? (
                 <>
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  <span>Creating account...</span>
+                  <span>Creating account…</span>
                 </>
               ) : (
                 <span>Create Account</span>

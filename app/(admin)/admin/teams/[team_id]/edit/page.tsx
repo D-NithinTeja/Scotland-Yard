@@ -66,6 +66,9 @@ export default async function EditTeamPage({ params }: EditTeamPageProps) {
           mode="edit"
           initialData={{
             team_id: team.team_id,
+            team_name: team.team_name,
+            captain_phone: team.captain_phone,
+            captain_email: team.captain_email,
             route: team.route,
             participant_1_name: team.participant_1_name,
             participant_1_roll: team.participant_1_roll,

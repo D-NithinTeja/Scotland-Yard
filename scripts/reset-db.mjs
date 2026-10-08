@@ -149,6 +149,8 @@ async function main() {
         {
           team_id: "W001",
           team_name: "The Sleuths",
+          captain_phone: "+91 98765 43210",
+          captain_email: "alice@example.com",
           route: "WHITE",
           current_stage: 1,
           participant_1_name: "Alice Baker",
@@ -161,6 +163,8 @@ async function main() {
         {
           team_id: "W002",
           team_name: "Baker Street Irregulars",
+          captain_phone: "+91 98765 43211",
+          captain_email: "david@example.com",
           route: "WHITE",
           current_stage: 1,
           participant_1_name: "David Evans",
@@ -173,6 +177,8 @@ async function main() {
         {
           team_id: "M001",
           team_name: "Yard Detectives",
+          captain_phone: "+91 98765 43212",
+          captain_email: "grace@example.com",
           route: "MILK",
           current_stage: 1,
           participant_1_name: "Grace Hall",
@@ -185,6 +191,8 @@ async function main() {
         {
           team_id: "D001",
           team_name: "Midnight Enigmas",
+          captain_phone: "+91 98765 43213",
+          captain_email: "jack@example.com",
           route: "DARK",
           current_stage: 1,
           participant_1_name: "Jack King",

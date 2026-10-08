@@ -382,4 +382,72 @@ describe("PUT /api/admin/teams/[team_id] (Route Handler)", () => {
       })
     );
   });
+
+  it("updates team_name, captain_phone, and captain_email via PUT /api/admin/teams/[team_id]", async () => {
+    mockGetUser.mockResolvedValueOnce({
+      data: { user: { id: "admin-uid" } },
+    });
+    mockFrom.mockReturnValueOnce({
+      select: () => ({
+        eq: () => ({
+          single: async () => ({
+            data: { role: "super_admin" },
+            error: null,
+          }),
+        }),
+      }),
+    });
+
+    // Check team existence
+    mockFrom.mockReturnValueOnce({
+      select: () => ({
+        eq: () => ({
+          maybeSingle: async () => ({
+            data: { team_id: "W001" },
+            error: null,
+          }),
+        }),
+      }),
+    });
+
+    // Update query
+    const mockUpdate = vi.fn().mockReturnValue({
+      eq: () => ({
+        select: () => ({
+          single: () =>
+            Promise.resolve({
+              data: {
+                team_id: "W001",
+                team_name: "Sherlock Gang",
+                captain_phone: "+91 99999 88888",
+                captain_email: "sherlock@event.nitk.edu",
+              },
+              error: null,
+            }),
+        }),
+      }),
+    });
+    mockFrom.mockReturnValueOnce({
+      update: mockUpdate,
+    });
+
+    const { PUT } = await import("@/app/api/admin/teams/[team_id]/route");
+    const req = createJsonRequest("http://localhost:3000/api/admin/teams/W001", "PUT", {
+      team_name: "Sherlock Gang",
+      captain_phone: "+91 99999 88888",
+      captain_email: "sherlock@event.nitk.edu",
+    });
+    const res = await PUT(req, {
+      params: Promise.resolve({ team_id: "W001" }),
+    });
+
+    expect(res.status).toBe(200);
+    expect(mockUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        team_name: "Sherlock Gang",
+        captain_phone: "+91 99999 88888",
+        captain_email: "sherlock@event.nitk.edu",
+      })
+    );
+  });
 });

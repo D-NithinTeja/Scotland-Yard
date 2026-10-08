@@ -4,8 +4,7 @@ import { useState, useCallback } from "react";
 import { AppSidebar } from "./AppSidebar";
 import { MobileMenuDrawer } from "./MobileMenuDrawer";
 import { OperatorRulesDrawer } from "@/components/location/OperatorRulesDrawer";
-import { Shield, Menu, LogOut } from "lucide-react";
-import { logout } from "@/app/(auth)/login/actions";
+import { Shield, Menu } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { LocationCode } from "@/lib/teams/getTeamStatus";
 
@@ -80,25 +79,13 @@ export function AppShell({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            {assignedStation && (
+          {assignedStation && (
+            <div className="flex items-center gap-2 shrink-0">
               <Badge variant="outline" className="text-3xs font-mono font-bold bg-[#1C2541] border-[#3A506B] text-slate-200">
                 {assignedStation}
               </Badge>
-            )}
-
-            <form action={logout}>
-              <button
-                type="submit"
-                title="Sign out"
-                aria-label="Sign out"
-                className="h-8 px-2 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer border border-[#1E293B] bg-[#141B2B] text-2xs gap-1 font-medium"
-              >
-                <LogOut className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-                <span className="hidden xs:inline">Sign out</span>
-              </button>
-            </form>
-          </div>
+            </div>
+          )}
         </header>
 
         {/* Workspace Main View */}

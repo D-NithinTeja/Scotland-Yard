@@ -219,11 +219,7 @@ export function LocationOperatorStation({
         details:
           decision === "PASS"
             ? "Station challenge completed successfully."
-            : isRemedialVisit
-              ? "Remedial challenge failed. Direct team back to Pavilion."
-              : eligibility.team.current_stage === 1
-                ? "Stage 1 challenge failed. Direct team back to Pavilion queue."
-                : "Challenge failed. Remedial task will be assigned.",
+            : "Challenge failed. Direct team back to queue to retry.",
       });
     } catch (err) {
       setSubmissionError(
@@ -443,34 +439,20 @@ export function LocationOperatorStation({
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
-                  {team?.route && (
-                    <div className="flex flex-col items-end gap-1">
-                      <span className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Route
-                      </span>
-                      <span
-                        className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold border ${getRouteBadgeClass(
-                          team.route
-                        )}`}
-                      >
-                        {team.route}
-                      </span>
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={handleResetStation}
-                    disabled={isSubmitting || isUndoing}
-                    title="Change team / Go back"
-                    aria-label="Change team"
-                    className="h-8 px-2.5 rounded-lg border border-border bg-muted/60 hover:bg-muted hover:text-foreground text-xs font-semibold text-muted-foreground inline-flex items-center gap-1 cursor-pointer transition-colors"
-                  >
-                    <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                    <span className="hidden sm:inline">Change</span>
-                  </button>
-                </div>
+                {team?.route && (
+                  <div className="flex flex-col items-end gap-1">
+                    <span className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      Route
+                    </span>
+                    <span
+                      className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold border ${getRouteBadgeClass(
+                        team.route
+                      )}`}
+                    >
+                      {team.route}
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* 3-Member Participant List */}

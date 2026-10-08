@@ -69,7 +69,7 @@ export function AdminPageHeader({
         {children}
 
         {showSignOut && (
-          <form action={logout}>
+          <form action={logout} className="hidden md:block">
             <Button
               type="submit"
               variant="outline"

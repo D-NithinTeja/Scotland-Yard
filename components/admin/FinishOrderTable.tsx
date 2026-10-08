@@ -105,7 +105,12 @@ export function FinishOrderTable({ finishOrder }: FinishOrderTableProps) {
                 <tr key={team.team_id} className="hover:bg-muted/40 transition-colors">
                   <td className="py-3 px-4">{getRankBadge(team.rank)}</td>
                   <td className="py-3 px-4 font-mono font-bold text-foreground">
-                    {team.team_id}
+                    <div>{team.team_id}</div>
+                    {team.team_name && (
+                      <div className="text-xs font-sans font-normal text-muted-foreground truncate max-w-[180px]">
+                        {team.team_name}
+                      </div>
+                    )}
                   </td>
                   <td className="py-3 px-4">{getRouteBadge(team.route)}</td>
                   <td className="py-3 px-4 font-mono text-xs text-foreground font-medium tabular-nums">

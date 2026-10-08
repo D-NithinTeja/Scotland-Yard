@@ -1,51 +1,51 @@
-team_id,participant_1_name,participant_1_roll,participant_2_name,participant_2_roll,participant_3_name,participant_3_roll
-W001,Aarav Sharma,211CS001,Diya Patel,211CS002,Ishaan Gupta,211CS003
-W002,Rohan Mehta,211CS004,Ananya Iyer,211CS005,Kabir Singh,211CS006
-W003,Vivaan Nair,211CS007,Saanvi Rao,211CS008,Aditya Kumar,211CS009
-W004,Vihaan Joshi,211CS010,Myra Kulkarni,211CS011,Arjun Deshmukh,211CS012
-W005,Reyansh Bhat,211CS013,Aanya Hegde,211CS014,Devendra Pai,211CS015
-W006,Sai Krishna,211CS016,Pari Shenoy,211CS017,Karthik Prabhu,211CS018
-W007,Ayush Verma,211CS019,Avani Reddy,211CS020,Nikhil Pillai,211CS021
-W008,Dhruv Menon,211CS022,Tanvi Kamath,211CS023,Harsh Nayak,211CS024
-W009,Shaurya Shetty,211CS025,Isha Alva,211CS026,Pranav Rai,211CS027
-W010,Atharv Poojary,211CS028,Siddhi Shetty,211CS029,Samarth Kotian,211CS030
-W011,Omkar Bangera,211CS031,Rhea Salian,211CS032,Tejas Suvarna,211CS033
-W012,Yash Amin,211CS034,Navya Kunder,211CS035,Manish Mendon,211CS036
-W013,Gaurav Karkera,211CS037,Shruti Gujaran,211CS038,Varun Maindan,211CS039
-W014,Tanmay Jogi,211CS040,Aditi Puthran,211CS041,Sanketh Bolar,211CS042
-W015,Chaitanya Kaup,211CS043,Sneha Moodbidri,211CS044,Abhishek Belman,211CS045
-W016,Chinmay Mulki,211CS046,Meghana Shirva,211CS047,Girish Katapadi,211CS048
-W017,Darshan Padubidri,211CS049,Pavithra Yermal,211CS050,Lalit Uchila,211CS051
-M001,Advait Bhatt,211EC001,Anika Desai,211EC002,Kunal Trivedi,211EC003
-M002,Parth Dave,211EC004,Khushi Pandya,211EC005,Jayesh Shukla,211EC006
-M003,Devansh Vora,211EC007,Riddhi Shah,211EC008,Tirth Vyas,211EC009
-M004,Meet Jani,211EC010,Mahi Raval,211EC011,Het Parekh,211EC012
-M005,Krish Somani,211EC013,Jhanvi Modi,211EC014,Bhavya Doshi,211EC015
-M006,Aryan Zaveri,211EC016,Ila Choksi,211EC017,Nirav Munshi,211EC018
-M007,Manan Kapadia,211EC019,Drashti Nanavati,211EC020,Smit Vakil,211EC021
-M008,Neel Dalal,211EC022,Priyal Mehta,211EC023,Jeet Shroff,211EC024
-M009,Vedant Soni,211EC025,Niyati Kansara,211EC026,Kavya Ghiya,211EC027
-M010,Soham Reshamwala,211EC028,Heer Topiwala,211EC029,Shlok Ghariwala,211EC030
-M011,Rudra Surti,211EC031,Prisha Barot,211EC032,Kathan Solanki,211EC033
-M012,Moksh Rathod,211EC034,Palak Parmar,211EC035,Vatsal Vaghela,211EC036
-M013,Darsh Makwana,211EC037,Aarya Chavda,211EC038,Aayush Chauhan,211EC039
-M014,Vraj Solanki,211EC040,Devanshi Jadav,211EC041,Yug Rathod,211EC042
-M015,Hardik Varma,211EC043,Nisha Patel,211EC044,Pankaj Shah,211EC045
-M016,Rajesh Mistry,211EC046,Geeta Panchal,211EC047,Nilesh Suthar,211EC048
-M017,Suresh Luhar,211EC049,Meena Prajapati,211EC050,Dinesh Kumbhar,211EC051
-D001,Anirudh Swaminathan,211EE001,Kalyani Narayanan,211EE002,Venkatesh Raghavan,211EE003
-D002,Siddharth Raman,211EE004,Meenakshi Sundaram,211EE005,Bala Subramanian,211EE006
-D003,Gautam Natarajan,211EE007,Lakshmi Ranganathan,211EE008,Sriram Balaji,211EE009
-D004,Vijay Chandran,211EE010,Saraswathi Krishnan,211EE011,Manoj Vasudevan,211EE012
-D005,Ashwin Pattabiraman,211EE013,Bhuvaneshwari Seshadri,211EE014,Ramesh Venkataraman,211EE015
-D006,Suresh Srinivasan,211EE016,Gayathri Parthasarathy,211EE017,Kannan Varadarajan,211EE018
-D007,Praveen Soundararajan,211EE019,Janaki Rajagopalan,211EE020,Ganesh Thirumalai,211EE021
-D008,Shankar Govindarajan,211EE022,Padma Ramachandran,211EE023,Narayan Anantharaman,211EE024
-D009,Murali Gopalan,211EE025,Vasanthi Chellappa,211EE026,Kishore Sridhar,211EE027
-D010,Surya Mahadevan,211EE028,Radha Viswanathan,211EE029,Guru Kalyanaraman,211EE030
-D011,Naveen Radhakrishnan,211EE031,Shanthi Seetharaman,211EE032,Deepak Ramaswamy,211EE033
-D012,Rajiv Krishnamurthy,211EE034,Uma Shankar,211EE035,Arun Kumaraswamy,211EE036
-D013,Mahesh Santhanam,211EE037,Vidya Viswanathan,211EE038,Prakash Ramamurthy,211EE039
-D014,Anand Narasimhan,211EE040,Lalitha Lakshmanan,211EE041,Raghavan Varadachari,211EE042
-D015,Mohan Ramachandran,211EE043,Chitra Sundararaman,211EE044,Kalyanaraman Seshadri,211EE045
-D016,Hariharan Subramanian,211EE046,Sowmya Venkatachalam,211EE047,Giridhar Soundararajan,211EE048
+team_id,team_name,captain_phone,captain_email,participant_1_name,participant_1_roll,participant_2_name,participant_2_roll,participant_3_name,participant_3_roll
+W001,Baker Street Irregulars,+91 98765 001,aarav.sharma@event.nitk.edu,Aarav Sharma,211CS001,Diya Patel,211CS002,Ishaan Gupta,211CS003
+W002,The Sleuths,+91 98765 002,rohan.mehta@event.nitk.edu,Rohan Mehta,211CS004,Ananya Iyer,211CS005,Kabir Singh,211CS006
+W003,Scotland Enigma,+91 98765 003,vivaan.nair@event.nitk.edu,Vivaan Nair,211CS007,Saanvi Rao,211CS008,Aditya Kumar,211CS009
+W004,Moriarty Nemesis,+91 98765 004,vihaan.joshi@event.nitk.edu,Vihaan Joshi,211CS010,Myra Kulkarni,211CS011,Arjun Deshmukh,211CS012
+W005,Sherlock Syndicate,+91 98765 005,reyansh.bhat@event.nitk.edu,Reyansh Bhat,211CS013,Aanya Hegde,211CS014,Devendra Pai,211CS015
+W006,Shadow Trackers,+91 98765 006,sai.krishna@event.nitk.edu,Sai Krishna,211CS016,Pari Shenoy,211CS017,Karthik Prabhu,211CS018
+W007,The Bloodhounds,+91 98765 007,ayush.verma@event.nitk.edu,Ayush Verma,211CS019,Avani Reddy,211CS020,Nikhil Pillai,211CS021
+W008,Cipher Solvers,+91 98765 008,dhruv.menon@event.nitk.edu,Dhruv Menon,211CS022,Tanvi Kamath,211CS023,Harsh Nayak,211CS024
+W009,Midnight Prowlers,+91 98765 009,shaurya.shetty@event.nitk.edu,Shaurya Shetty,211CS025,Isha Alva,211CS026,Pranav Rai,211CS027
+W010,Watson Detectives,+91 98765 010,atharv.poojary@event.nitk.edu,Atharv Poojary,211CS028,Siddhi Shetty,211CS029,Samarth Kotian,211CS030
+W011,Fleet Street Fox,+91 98765 011,omkar.bangera@event.nitk.edu,Omkar Bangera,211CS031,Rhea Salian,211CS032,Tejas Suvarna,211CS033
+W012,Scotland Yardlings,+91 98765 012,yash.amin@event.nitk.edu,Yash Amin,211CS034,Navya Kunder,211CS035,Manish Mendon,211CS036
+W013,The Cryptic Crew,+91 98765 013,gaurav.karkera@event.nitk.edu,Gaurav Karkera,211CS037,Shruti Gujaran,211CS038,Varun Maindan,211CS039
+W014,Alleyway Hunters,+91 98765 014,tanmay.jogi@event.nitk.edu,Tanmay Jogi,211CS040,Aditi Puthran,211CS041,Sanketh Bolar,211CS042
+W015,Inspector Clouseaus,+91 98765 015,chaitanya.kaup@event.nitk.edu,Chaitanya Kaup,211CS043,Sneha Moodbidri,211CS044,Abhishek Belman,211CS045
+W016,Foggy Striders,+91 98765 016,chinmay.mulki@event.nitk.edu,Chinmay Mulki,211CS046,Meghana Shirva,211CS047,Girish Katapadi,211CS048
+W017,Thames Mariners,+91 98765 017,darshan.padubidri@event.nitk.edu,Darshan Padubidri,211CS049,Pavithra Yermal,211CS050,Lalit Uchila,211CS051
+M001,Silver Blaze,+91 98765 018,advait.bhatt@event.nitk.edu,Advait Bhatt,211EC001,Anika Desai,211EC002,Kunal Trivedi,211EC003
+M002,The Red Circle,+91 98765 019,parth.dave@event.nitk.edu,Parth Dave,211EC004,Khushi Pandya,211EC005,Jayesh Shukla,211EC006
+M003,Baskerville Hounds,+91 98765 020,devansh.vora@event.nitk.edu,Devansh Vora,211EC007,Riddhi Shah,211EC008,Tirth Vyas,211EC009
+M004,The Sign of Three,+91 98765 021,meet.jani@event.nitk.edu,Meet Jani,211EC010,Mahi Raval,211EC011,Het Parekh,211EC012
+M005,Copper Beeches,+91 98765 022,krish.somani@event.nitk.edu,Krish Somani,211EC013,Jhanvi Modi,211EC014,Bhavya Doshi,211EC015
+M006,Abbey Grange,+91 98765 023,aryan.zaveri@event.nitk.edu,Aryan Zaveri,211EC016,Ila Choksi,211EC017,Nirav Munshi,211EC018
+M007,Golden Pince-Nez,+91 98765 024,manan.kapadia@event.nitk.edu,Manan Kapadia,211EC019,Drashti Nanavati,211EC020,Smit Vakil,211EC021
+M008,Yellow Face,+91 98765 025,neel.dalal@event.nitk.edu,Neel Dalal,211EC022,Priyal Mehta,211EC023,Jeet Shroff,211EC024
+M009,Musgrave Mystery,+91 98765 026,vedant.soni@event.nitk.edu,Vedant Soni,211EC025,Niyati Kansara,211EC026,Kavya Ghiya,211EC027
+M010,Gloria Scott,+91 98765 027,soham.reshamwala@event.nitk.edu,Soham Reshamwala,211EC028,Heer Topiwala,211EC029,Shlok Ghariwala,211EC030
+M011,Greek Interpreters,+91 98765 028,rudra.surti@event.nitk.edu,Rudra Surti,211EC031,Prisha Barot,211EC032,Kathan Solanki,211EC033
+M012,Naval Treaty,+91 98765 029,moksh.rathod@event.nitk.edu,Moksh Rathod,211EC034,Palak Parmar,211EC035,Vatsal Vaghela,211EC036
+M013,Final Problem,+91 98765 030,darsh.makwana@event.nitk.edu,Darsh Makwana,211EC037,Aarya Chavda,211EC038,Aayush Chauhan,211EC039
+M014,Empty House,+91 98765 031,vraj.solanki@event.nitk.edu,Vraj Solanki,211EC040,Devanshi Jadav,211EC041,Yug Rathod,211EC042
+M015,Norwood Builders,+91 98765 032,hardik.varma@event.nitk.edu,Hardik Varma,211EC043,Nisha Patel,211EC044,Pankaj Shah,211EC045
+M016,Dancing Men,+91 98765 033,rajesh.mistry@event.nitk.edu,Rajesh Mistry,211EC046,Geeta Panchal,211EC047,Nilesh Suthar,211EC048
+M017,Solitary Cyclists,+91 98765 034,suresh.luhar@event.nitk.edu,Suresh Luhar,211EC049,Meena Prajapati,211EC050,Dinesh Kumbhar,211EC051
+D001,Priory School,+91 98765 035,anirudh.swaminathan@event.nitk.edu,Anirudh Swaminathan,211EE001,Kalyani Narayanan,211EE002,Venkatesh Raghavan,211EE003
+D002,Black Peter,+91 98765 036,siddharth.raman@event.nitk.edu,Siddharth Raman,211EE004,Meenakshi Sundaram,211EE005,Bala Subramanian,211EE006
+D003,Charles Augustus,+91 98765 037,gautam.natarajan@event.nitk.edu,Gautam Natarajan,211EE007,Lakshmi Ranganathan,211EE008,Sriram Balaji,211EE009
+D004,Six Napoleons,+91 98765 038,vijay.chandran@event.nitk.edu,Vijay Chandran,211EE010,Saraswathi Krishnan,211EE011,Manoj Vasudevan,211EE012
+D005,Three Students,+91 98765 039,ashwin.pattabiraman@event.nitk.edu,Ashwin Pattabiraman,211EE013,Bhuvaneshwari Seshadri,211EE014,Ramesh Venkataraman,211EE015
+D006,Missing Three-Quarter,+91 98765 040,suresh.srinivasan@event.nitk.edu,Suresh Srinivasan,211EE016,Gayathri Parthasarathy,211EE017,Kannan Varadarajan,211EE018
+D007,Abbey Sleuths,+91 98765 041,praveen.soundararajan@event.nitk.edu,Praveen Soundararajan,211EE019,Janaki Rajagopalan,211EE020,Ganesh Thirumalai,211EE021
+D008,Devil Foot,+91 98765 042,shankar.govindarajan@event.nitk.edu,Shankar Govindarajan,211EE022,Padma Ramachandran,211EE023,Narayan Anantharaman,211EE024
+D009,Red-Headed League,+91 98765 043,murali.gopalan@event.nitk.edu,Murali Gopalan,211EE025,Vasanthi Chellappa,211EE026,Kishore Sridhar,211EE027
+D010,Cardboard Box,+91 98765 044,surya.mahadevan@event.nitk.edu,Surya Mahadevan,211EE028,Radha Viswanathan,211EE029,Guru Kalyanaraman,211EE030
+D011,Dying Detective,+91 98765 045,naveen.radhakrishnan@event.nitk.edu,Naveen Radhakrishnan,211EE031,Shanthi Seetharaman,211EE032,Deepak Ramaswamy,211EE033
+D012,Wisteria Lodge,+91 98765 046,rajiv.krishnamurthy@event.nitk.edu,Rajiv Krishnamurthy,211EE034,Uma Shankar,211EE035,Arun Kumaraswamy,211EE036
+D013,Bruce-Partington,+91 98765 047,mahesh.santhanam@event.nitk.edu,Mahesh Santhanam,211EE037,Vidya Viswanathan,211EE038,Prakash Ramamurthy,211EE039
+D014,Thor Bridge,+91 98765 048,anand.narasimhan@event.nitk.edu,Anand Narasimhan,211EE040,Lalitha Lakshmanan,211EE041,Raghavan Varadachari,211EE042
+D015,Creeping Man,+91 98765 049,mohan.ramachandran@event.nitk.edu,Mohan Ramachandran,211EE043,Chitra Sundararaman,211EE044,Kalyanaraman Seshadri,211EE045
+D016,Lion Mane,+91 98765 050,hariharan.subramanian@event.nitk.edu,Hariharan Subramanian,211EE046,Sowmya Venkatachalam,211EE047,Giridhar Soundararajan,211EE048

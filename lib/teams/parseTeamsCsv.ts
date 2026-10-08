@@ -113,6 +113,20 @@ export function parseTeamsCsv(csvContent: string): ParseCsvResult {
   };
 
   const teamIdIdx = getColIndex("team_id", ["teamid", "id"]);
+  const teamNameIdx = getColIndex("team_name", ["teamname", "name", "team"]);
+  const captainPhoneIdx = getColIndex("captain_phone", [
+    "phone",
+    "captain_mobile",
+    "mobile",
+    "contact",
+    "captain_contact",
+  ]);
+  const captainEmailIdx = getColIndex("captain_email", [
+    "email",
+    "captain_mail",
+    "mail",
+    "email_address",
+  ]);
   const p1NameIdx = getColIndex("participant_1_name", [
     "participant_1",
     "p1_name",
@@ -171,6 +185,9 @@ export function parseTeamsCsv(csvContent: string): ParseCsvResult {
     const cols = parseCsvLine(lines[i]);
 
     const teamId = (cols[teamIdIdx] || "").trim().toUpperCase();
+    const teamName = teamNameIdx !== -1 ? (cols[teamNameIdx] || "").trim() || null : null;
+    const captainPhone = captainPhoneIdx !== -1 ? (cols[captainPhoneIdx] || "").trim() || null : null;
+    const captainEmail = captainEmailIdx !== -1 ? (cols[captainEmailIdx] || "").trim() || null : null;
     const p1Name = (cols[p1NameIdx] || "").trim();
     const p1Roll = p1RollIdx !== -1 ? (cols[p1RollIdx] || "").trim() || null : null;
     const p2Name = (cols[p2NameIdx] || "").trim();
@@ -204,6 +221,23 @@ export function parseTeamsCsv(csvContent: string): ParseCsvResult {
 
     const route = deriveRouteFromTeamId(teamId);
 
+    // Validate optional captain contact formats
+    if (captainEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(captainEmail)) {
+      errors.push({
+        row: rowNum,
+        field: "captain_email",
+        message: `Invalid captain_email format: '${captainEmail}'`,
+      });
+    }
+
+    if (captainPhone && !/^[+]?[\d\s\-().]{7,25}$/.test(captainPhone)) {
+      errors.push({
+        row: rowNum,
+        field: "captain_phone",
+        message: `Invalid captain_phone format: '${captainPhone}'`,
+      });
+    }
+
     // Validate participant names
     if (!p1Name) {
       errors.push({
@@ -231,6 +265,9 @@ export function parseTeamsCsv(csvContent: string): ParseCsvResult {
       teams.push({
         row: rowNum,
         team_id: teamId,
+        team_name: teamName,
+        captain_phone: captainPhone,
+        captain_email: captainEmail,
         route,
         current_stage: 1,
         participant_1_name: p1Name,
